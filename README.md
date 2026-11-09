@@ -1,12 +1,11 @@
 # Campus Parcel Pickup Board
 
-A small web app for the campus mailroom. Staff log parcels as they arrive, students check whether theirs has shown up, and pickups are confirmed with a per-parcel pickup code. Everything runs in the browser — no backend, no frameworks, just HTML, CSS and vanilla JavaScript.
+A planned web app for a campus mailroom. Staff will log parcels as they arrive, students will check whether theirs has shown up, and pickups will be confirmed with a per-parcel pickup code. Assignment 1 will use HTML, CSS and vanilla JavaScript in the browser.
 
-**Course:** Web Engineering (5th Semester, BESE-15)
-**Assignment:** 1 of 3 — client-side application
-**Assigned idea:** Campus Parcel Pickup Board (topic bank, page 4)
-**Instructor variant:** *(add the extra rule or data variant given to you here)*
-**Due:** Friday, 30 October 2026
+**Current status:** proposal and initial wireframe only. No application code, screenshots or test results exist yet. Features and file paths below describe the proposed implementation.
+
+**Assignment details to confirm:** assigned idea number and exact instructor-provided rule/data variant. The supplied PDF contains one page and refers to a topic bank on page 4, which is not included. The parcel-board topic must be checked against the assigned idea before implementation.
+
 
 ## Table of contents
 
@@ -22,12 +21,12 @@ A small web app for the campus mailroom. Staff log parcels as they arrive, stude
 - [Running the app](#running-the-app)
 - [Screenshots](#screenshots)
 - [Assignment requirements checklist](#assignment-requirements-checklist)
-- [What's planned for later assignments](#whats-planned-for-later-assignment-s)
+- [What's planned for later assignments](#whats-planned-for-later-assignments)
 - [Attribution and AI disclosure](#attribution-and-ai-disclosure)
 
 ## The problem
 
-Our campus mailroom tracks parcel arrivals on paper. Students find out their package arrived only when they happen to walk past and ask, parcels sit unclaimed for weeks, and there's no record of who collected what or when. When something goes missing, nobody can reconstruct what happened.
+The proposed scenario is a campus mailroom that tracks parcel arrivals on paper. Students have to ask whether a package has arrived, and staff need a record of arrivals and pickups. This is a project scenario; it has not been verified as a description of our campus mailroom.
 
 The board replaces the paper log with a single shared view: what arrived, who's been notified, what's still sitting on the shelf, and a history of every action taken on every parcel.
 
@@ -39,6 +38,8 @@ Two users, one page (switched with a view toggle — real login arrives in Assig
 - **Students**, who look themselves up by name or student ID, see whether a parcel is waiting, and get the pickup code to show at the desk.
 
 ## Features
+
+These features are planned, not implemented. Confirm the final scope during analysis, including the overdue threshold and whether an unclaimed parcel can still be collected before it is returned.
 
 - **Parcel arrival logging.** A form for staff: recipient name, student ID, courier, tracking number, optional note. Browser validation handles required fields and input formats; the arrival timestamp is stamped automatically.
 - **Status board.** Every parcel shows its current state — Arrived, Notified, Collected, Unclaimed or Returned — as a colour-coded badge.
@@ -66,6 +67,8 @@ Nothing to install. No `node_modules`, no build step.
 
 ## Project structure
 
+Proposed structure. Currently the repository contains this README, the assignment PDF and `.gitignore`; the application files below have not been created.
+
 ```
 Assignment-1/
 ├── index.html          # single page: view toggle, logging form, board, audit trail
@@ -89,20 +92,26 @@ log form ──> ARRIVED ──notify──> NOTIFIED ──code verified──>
                 └─── 7 days old ────┴───> UNCLAIMED ──staff──> RETURNED
 ```
 
-Every transition writes an entry to the audit trail, so the history of a parcel is reconstructable: when it arrived, when the student was told, which code checks succeeded or failed, and who marked it returned.
+Every transition will write a timestamped entry to the audit trail. The browser demo can record the selected staff role, but cannot identify an authenticated staff member. All in-memory parcels and audit events will reset on refresh; this version will not share data across browsers or devices.
 
 The pickup code is a short random string generated when the parcel is logged. In this client-side version it's stored on the record and shown in the student view — good enough to demo the verification workflow, deliberately not treated as secret yet.
 
 ## Design note (WDLC)
 
-How the web development life cycle maps to this project:
+| Phase | Current position | Work remaining |
+|-------|------------------|----------------|
+| Planning | Drafted | Confirm assigned idea/rule, users, goal and Assignment 1 scope |
+| Analysis | Partial | Map every PDF requirement to a feature; define validation, status transitions, sample data and expected test outcomes |
+| Design | Initial wireframe | Agree on staff/student layouts, visual style, responsive behavior and accessible feedback |
+| Implementation | Not started | Build semantic HTML, then plain CSS, then small JavaScript functions |
+| Testing | Not started | Test each implemented feature as we go; finish with responsive, keyboard and workflow checks |
+| Deployment/submission | Not started | Choose a permitted demonstration/hosting route, add screenshots and exact run instructions, and prepare the walkthrough |
 
-- **Planning** — Defined the two users and the core workflow (staff logs → student sees it → code check at desk → parcel collected or flagged unclaimed).
-- **Analysis** — Listed what the page must do: validated logging form, status state machine, code verification, overdue flagging, filtering, an event log. Settled on the record shape above.
-- **Design** — Sketched the wireframe below. Chose a status-board layout because colour-coded badges make parcel state scannable at a glance. Staff controls sit apart from the read-only student view.
-- **Implementation** — Built the HTML skeleton first, then the responsive CSS, then wired up JS last.
-- **Testing** — Resized through all three breakpoints, submitted bad input, tried wrong and reused pickup codes, backdated a seed parcel to watch it flag itself unclaimed.
-- **Deployment** — Static files, so any static host (GitHub Pages) or just opening `index.html` works.
+Before starting each phase, present its plan and expected deliverables, then agree on the work together. Update this table only when there is evidence of completion. Testing will accompany implementation, followed by a final review.
+
+Use beginner-level concepts: ordinary functions, arrays, objects, loops, conditionals and DOM events. Keep the code small enough to explain and modify live. The assignment prohibits generated full-site code; work in small, understood steps and disclose assistance.
+
+The visual design should suit a campus mailroom: readable text, clear labels, simple borders and restrained flat colours. Avoid gradients, decorative dashboard statistics and repeated generic cards unless the information needs them. Status labels must remain understandable without colour. The card wireframe below is provisional.
 
 ## Wireframe
 
@@ -138,12 +147,12 @@ In Assignment 2 the trust boundary moves where it belongs:
 
 ## Running the app
 
-It's a static site:
+The app cannot be run yet because `index.html` does not exist. Once implemented, the intended steps are:
 
-1. Clone the repo: `git clone <your-repo-url>` and `cd` into it.
-2. Open `index.html` in any modern browser. Done.
+1. Download or clone this repository and open its folder.
+2. Open `index.html` in a modern browser.
 
-Or serve it locally if you prefer: `npx serve .` or VS Code's Live Server extension. No build, no install.
+The planned app needs no build step or package installation. Verify these instructions against the completed app before submission.
 
 ## Screenshots
 
@@ -155,6 +164,8 @@ Or serve it locally if you prefer: `npx serve .` or VS Code's Live Server extens
 
 ## Assignment requirements checklist
 
+All implementation requirements below are pending. File references indicate intended locations, not completed work.
+
 | Requirement | Where it lives |
 |-------------|----------------|
 | Semantic HTML, accessible labels | `index.html` — `section`, `form`, `fieldset`, `label`, `table`, ordered headings |
@@ -164,14 +175,18 @@ Or serve it locally if you prefer: `npx serve .` or VS Code's Live Server extens
 | Two+ meaningful interactions | Code verification, status filtering/search, overdue flagging, simulated feed |
 | 6+ sample records | `data.js` — 8 seeded parcels across all statuses |
 | Empty/invalid input handling | Validation, wrong-code errors, "no parcels found" empty state |
+| Assigned idea and instructor rule/data variant | Pending confirmation; record the exact number and rule here |
+| Brief wireframe and design note; client/server distinction | Drafted in this README; refine during design |
+| Setup instructions and screenshots | Run steps are provisional; screenshots are pending |
+| GitHub source and working URL or permitted demonstration | Pending; choose the submission route and prepare a small live change |
+| AI disclosure, reused assets and no private data | Keep disclosure current; use fictional student records |
 
 ## What's planned for later assignments
 
-- **Assignment 2:** real backend — server-side code generation/verification, actual login for staff and students, parcels and audit events persisted to a database, the simulated feed replaced with fetch calls.
-- **Assignment 3:** polish pass — notification delivery, tighter permissions, deployment.
+Keep the same assigned topic across all three assignments, as required by the PDF. Backend storage, authentication and notification delivery are possible extensions. Their allocation to Assignments 2 and 3 is provisional until those briefs are available.
 
 ## Attribution and AI disclosure
 
-- All HTML, CSS and JS written for this project; no templates or copied site code.
-- AI assistance: a coding assistant was used to draft this README and discuss structure/approach. All code was reviewed, understood and can be modified live.
-- No external assets, libraries or credentials are used.
+- AI assistance has been used to draft and review this README and discuss the project structure. No application code has been written yet. Update this disclosure as work proceeds.
+- Record any reused code or assets and their sources if they are introduced. The current plan uses system fonts and no external libraries.
+- Use fictional sample records and do not commit credentials or private student data.

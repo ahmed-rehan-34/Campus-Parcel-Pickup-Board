@@ -1,6 +1,6 @@
 # Campus Parcel Pickup Board: design review
 
-Status: design approved and palette locked by the student on 10 November 2026. Workflow rules, layouts, IBM Plex typography and the three implementation subphases are approved. Use the final palette below unless the student explicitly requests a change. Application implementation has not started; the next step is subphase 1: HTML structure.
+Status: design approved and palette locked by the student on 10 November 2026. Workflow rules, layouts, IBM Plex typography and the three implementation subphases are approved. Use the final palette below unless the student explicitly requests a change. Subphase 1 HTML is built and checked, ready for student review. CSS and application JavaScript have not started.
 
 Open [design-artifact.html](design-artifact.html) in a browser for the visual review: coloured desktop and mobile mockups, typography, components and feedback states. It is a static design artifact with no parcel functionality. This document holds the supporting workflow details.
 
@@ -276,3 +276,11 @@ Final review covers all assignment requirements and the walkthrough. Deployment/
 - Three implementation subphases, with review between them.
 
 The student has approved the workflow, layout and final palette. Start implementation with the HTML structure plan and review that work before CSS. Review the styled static interface before adding JavaScript. Application functionality must be tested before implementation is marked complete.
+
+## 10. HTML subphase review
+
+`index.html` now contains the semantic page structure, logging and lookup forms, five representative staff records covering all statuses, a sample activity list and hidden pickup/return/result markup. Both view sections are visible while reviewing the unstyled HTML; JavaScript will later enforce the initial Staff view and switching behaviour. Dynamic action buttons remain disabled. The HTML contains no CSS, application scripts or comments.
+
+All 79 browser checks passed in headless Chrome on 10 November 2026, covering labels/references, unique IDs, heading/list structure, timestamps, native form validation and field focus. Student ID and tracking patterns reject malformed values; pickup fields accept six letters/digits in either case. Valid submissions currently use normal browser navigation without saving data. Trimming, duplicate checks, code comparison and application state remain part of subphase 3.
+
+Next review: inspect the structure in the browser and the source, then move to subphase 2 (CSS/responsive design). The five fixed-date sample rows demonstrate markup only; the approved eight-record dataset with relative dates will replace them in subphase 3.

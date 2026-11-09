@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A campus mailroom board for parcel arrivals and pickups.">
+  <title>Campus Parcel Pickup Board</title>
+</head>
+<body>
+  <a href="#main-content">Skip to main content</a>
+
+  <header class="app-header">
+    <p class="brand">Campus Mailroom</p>
+    <h1>Parcel pickup board</h1>
+    <div class="view-switch" role="group" aria-label="Choose a view">
+      <button type="button" id="staff-view-button" aria-pressed="true" aria-controls="staff-view" disabled>Staff</button>
+      <button type="button" id="student-view-button" aria-pressed="false" aria-controls="student-view" disabled>Student</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <p id="structure-note">HTML structure preview: both views are shown for review. Forms use browser validation; parcel actions and view switching are not connected yet.</p>
+
+    <section id="staff-view" aria-labelledby="staff-heading">
+      <h2 id="staff-heading">Staff view</h2>
+
+      <div class="staff-layout">
+        <section class="panel" aria-labelledby="log-heading">
+          <h3 id="log-heading">Log a parcel</h3>
+          <p>Fields marked * are required.</p>
+
+          <form id="parcel-form" action="#log-heading" method="get">
+            <fieldset>
+              <legend>Parcel details</legend>
+
+              <p class="field">
+                <label for="recipient-name">Recipient name *</label>
+                <input type="text" id="recipient-name" name="recipient" required>
+              </p>
+
+              <p class="field">
+                <label for="student-id">Student ID *</label>
+                <input type="text" id="student-id" name="studentId" pattern="[0-9]{4}-[0-9]{3}" maxlength="8" aria-describedby="student-id-help" required>
+                <small id="student-id-help">Use four digits, a hyphen and three digits, for example 2024-001.</small>
+              </p>
+
+              <p class="field">
+                <label for="courier">Courier *</label>
+                <input type="text" id="courier" name="courier" required>
+              </p>
+
+              <p class="field">
+                <label for="tracking-number">Tracking number *</label>
+                <input type="text" id="tracking-number" name="tracking" minlength="3" maxlength="40" pattern="[A-Za-z0-9\-]{3,40}" aria-describedby="tracking-help" required>
+                <small id="tracking-help">Use 3–40 letters, digits or hyphens.</small>
+              </p>
+
+              <p class="field">
+                <label for="parcel-note">Note (optional)</label>
+                <textarea id="parcel-note" name="note" rows="3" maxlength="200" aria-describedby="note-help"></textarea>
+                <small id="note-help">Up to 200 characters. Visible to staff only.</small>
+              </p>
+            </fieldset>
+
+            <button type="submit" class="button primary">Log parcel</button>
+            <p id="parcel-form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="board" aria-labelledby="register-heading">
+          <h3 id="register-heading">Parcel register</h3>
+
+          <div class="toolbar">
+            <p class="field">
+              <label for="staff-search">Search name or student ID</label>
+              <input type="search" id="staff-search" name="staffSearch">
+            </p>
+
+            <p class="field">
+              <label for="staff-status">Status</label>
+              <select id="staff-status" name="staffStatus">
+                <option value="all">All statuses</option>
+                <option value="arrived">Arrived</option>
+                <option value="notified">Notified</option>
+                <option value="collected">Collected</option>
+                <option value="unclaimed">Unclaimed</option>
+                <option value="returned">Returned</option>
+              </select>
+            </p>
+
+            <button type="button" id="clear-filters-button" class="button" disabled>Clear filters</button>
+          </div>
+
+          <p id="staff-result-count" role="status">Showing 5 sample parcels.</p>
+          <p id="staff-message" role="status"></p>
+
+          <div id="staff-empty-state" hidden>
+            <p>No parcels match these filters.</p>
+          </div>
+
+          <ul id="parcel-list" class="register">
+            <li class="parcel" data-parcel-id="P-001">
+              <div class="parcel-heading">
+                <h4 id="parcel-P-001-heading" tabindex="-1"><span class="parcel-id">P-001</span> Ayesha Khan</h4>
+                <span class="badge arrived">Arrived</span>
+              </div>
+              <dl class="parcel-details">
+                <dt>Student ID</dt>
+                <dd>2024-001</dd>
+                <dt>Courier</dt>
+                <dd>TCS</dd>
+                <dt>Tracking number</dt>
+                <dd class="tracking-number">TCS104826</dd>
+                <dt>Arrived</dt>
+                <dd><time datetime="2026-11-10T09:20:00+05:00">10 Nov 2026, 09:20</time></dd>
+                <dt>Staff note</dt>
+                <dd>Small envelope.</dd>
+              </dl>
+              <button type="button" class="button" data-action="notify" aria-label="Mark parcel P-001 as notified" disabled>Mark notified</button>
+            </li>
+
+            <li class="parcel" data-parcel-id="P-002">
+              <div class="parcel-heading">
+                <h4 id="parcel-P-002-heading" tabindex="-1"><span class="parcel-id">P-002</span> Hamza Ali</h4>
+                <span class="badge notified">Notified</span>
+              </div>
+              <dl class="parcel-details">
+                <dt>Student ID</dt>
+                <dd>2024-002</dd>
+                <dt>Courier</dt>
+                <dd>Leopards</dd>
+                <dt>Tracking number</dt>
+                <dd class="tracking-number">LP304812</dd>
+                <dt>Arrived</dt>
+                <dd><time datetime="2026-11-09T14:10:00+05:00">09 Nov 2026, 14:10</time></dd>
+              </dl>
+              <button type="button" class="button" data-action="verify" aria-label="Verify pickup for parcel P-002" aria-expanded="false" aria-controls="pickup-form-P-002" disabled>Verify pickup</button>
+
+              <form id="pickup-form-P-002" class="pickup-form" action="#parcel-P-002-heading" method="get" hidden>
+                <fieldset>
+                  <legend>Verify pickup for P-002</legend>
+                  <p class="field">
+                    <label for="pickup-code-P-002">Pickup code</label>
+                    <input type="text" id="pickup-code-P-002" name="pickupCode" pattern="[A-Za-z0-9]{6}" minlength="6" maxlength="6" aria-describedby="pickup-help-P-002" required>
+                    <small id="pickup-help-P-002">Enter the six-letter/digit code shown by the student.</small>
+                  </p>
+                  <button type="submit" class="button primary">Confirm pickup</button>
+                  <button type="button" class="button" data-action="cancel-pickup" disabled>Cancel</button>
+                  <p id="pickup-message-P-002" role="status"></p>
+                </fieldset>
+              </form>
+            </li>
+
+            <li class="parcel" data-parcel-id="P-003">
+              <div class="parcel-heading">
+                <h4 id="parcel-P-003-heading" tabindex="-1"><span class="parcel-id">P-003</span> Sara Ahmed</h4>
+                <span class="badge unclaimed">Unclaimed</span>
+              </div>
+              <dl class="parcel-details">
+                <dt>Student ID</dt>
+                <dd>2024-003</dd>
+                <dt>Courier</dt>
+                <dd>M&amp;P</dd>
+                <dt>Tracking number</dt>
+                <dd class="tracking-number">MP208193</dd>
+                <dt>Arrived</dt>
+                <dd><time datetime="2026-11-02T11:35:00+05:00">02 Nov 2026, 11:35</time></dd>
+              </dl>
+              <div class="parcel-actions">
+                <button type="button" class="button" data-action="verify" aria-label="Verify pickup for parcel P-003" aria-expanded="false" aria-controls="pickup-form-P-003" disabled>Verify pickup</button>
+                <button type="button" class="button" data-action="return" aria-label="Return parcel P-003 to sender" aria-expanded="false" aria-controls="return-confirmation-P-003" disabled>Return to sender</button>
+              </div>
+
+              <form id="pickup-form-P-003" class="pickup-form" action="#parcel-P-003-heading" method="get" hidden>
+                <fieldset>
+                  <legend>Verify pickup for P-003</legend>
+                  <p class="field">
+                    <label for="pickup-code-P-003">Pickup code</label>
+                    <input type="text" id="pickup-code-P-003" name="pickupCode" pattern="[A-Za-z0-9]{6}" minlength="6" maxlength="6" aria-describedby="pickup-help-P-003" required>
+                    <small id="pickup-help-P-003">This unclaimed parcel can still be collected before it is returned.</small>
+                  </p>
+                  <button type="submit" class="button primary">Confirm pickup</button>
+                  <button type="button" class="button" data-action="cancel-pickup" disabled>Cancel</button>
+                  <p id="pickup-message-P-003" role="status"></p>
+                </fieldset>
+              </form>
+
+              <div id="return-confirmation-P-003" class="return-confirmation" hidden>
+                <p>Return P-003 to sender?</p>
+                <button type="button" class="button primary" data-action="confirm-return" disabled>Confirm return</button>
+                <button type="button" class="button" data-action="cancel-return" disabled>Cancel</button>
+              </div>
+            </li>
+
+            <li class="parcel" data-parcel-id="P-004">
+              <div class="parcel-heading">
+                <h4 id="parcel-P-004-heading" tabindex="-1"><span class="parcel-id">P-004</span> Bilal Hassan</h4>
+                <span class="badge collected">Collected</span>
+              </div>
+              <dl class="parcel-details">
+                <dt>Student ID</dt>
+                <dd>2024-004</dd>
+                <dt>Courier</dt>
+                <dd>Pakistan Post</dd>
+                <dt>Tracking number</dt>
+                <dd class="tracking-number">PP510274</dd>
+                <dt>Arrived</dt>
+                <dd><time datetime="2026-11-08T10:00:00+05:00">08 Nov 2026, 10:00</time></dd>
+                <dt>Collected</dt>
+                <dd><time datetime="2026-11-09T12:30:00+05:00">09 Nov 2026, 12:30</time></dd>
+              </dl>
+            </li>
+
+            <li class="parcel" data-parcel-id="P-005">
+              <div class="parcel-heading">
+                <h4 id="parcel-P-005-heading" tabindex="-1"><span class="parcel-id">P-005</span> Zainab Malik</h4>
+                <span class="badge returned">Returned</span>
+              </div>
+              <dl class="parcel-details">
+                <dt>Student ID</dt>
+                <dd>2024-005</dd>
+                <dt>Courier</dt>
+                <dd>TCS</dd>
+                <dt>Tracking number</dt>
+                <dd class="tracking-number">TCS760392</dd>
+                <dt>Arrived</dt>
+                <dd><time datetime="2026-10-29T09:00:00+05:00">29 Oct 2026, 09:00</time></dd>
+                <dt>Returned</dt>
+                <dd><time datetime="2026-11-07T15:00:00+05:00">07 Nov 2026, 15:00</time></dd>
+              </dl>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="activity" aria-labelledby="activity-heading">
+        <h3 id="activity-heading">Activity log</h3>
+        <ul id="activity-list">
+          <li><time datetime="2026-11-10T09:20:00+05:00">10 Nov 2026, 09:20</time> — <span class="parcel-id">P-001</span> — Parcel logged.</li>
+          <li><time datetime="2026-11-09T14:30:00+05:00">09 Nov 2026, 14:30</time> — <span class="parcel-id">P-002</span> — Recipient marked as notified.</li>
+          <li><time datetime="2026-11-09T12:30:00+05:00">09 Nov 2026, 12:30</time> — <span class="parcel-id">P-004</span> — Parcel collected.</li>
+        </ul>
+        <p id="demo-status" role="status">Demo arrivals are paused.</p>
+        <button type="button" id="demo-button" class="button" disabled>Start demo arrivals</button>
+      </section>
+    </section>
+
+    <section id="student-view" aria-labelledby="student-heading">
+      <h2 id="student-heading">Student view</h2>
+
+      <section class="student-lookup" aria-labelledby="lookup-heading">
+        <h3 id="lookup-heading">Find your parcel</h3>
+        <p id="lookup-help">Enter your name or full student ID to find a parcel.</p>
+        <form id="student-search-form" action="#lookup-heading" method="get">
+          <p class="field">
+            <label for="student-search">Name or student ID</label>
+            <input type="search" id="student-search" name="studentSearch" aria-describedby="lookup-help" required>
+          </p>
+          <button type="submit" class="button primary">Find parcels</button>
+          <p id="student-search-message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="student-results" aria-labelledby="student-results-heading" hidden>
+        <h3 id="student-results-heading">Your parcels</h3>
+        <p class="field">
+          <label for="student-status">Status</label>
+          <select id="student-status" name="studentStatus">
+            <option value="all">All statuses</option>
+            <option value="arrived">Arrived</option>
+            <option value="notified">Notified</option>
+            <option value="collected">Collected</option>
+            <option value="unclaimed">Unclaimed</option>
+            <option value="returned">Returned</option>
+          </select>
+        </p>
+        <p id="student-result-count" role="status"></p>
+        <p id="student-empty-state" hidden>No parcels found. Check the name or student ID.</p>
+
+        <ul id="student-parcel-list" class="register">
+          <li class="parcel">
+            <div class="parcel-heading">
+              <h4><span class="parcel-id">P-002</span> Hamza Ali</h4>
+              <span class="badge notified">Notified</span>
+            </div>
+            <dl class="parcel-details">
+              <dt>Student ID</dt>
+              <dd>2024-002</dd>
+              <dt>Courier</dt>
+              <dd>Leopards</dd>
+              <dt>Tracking number</dt>
+              <dd class="tracking-number">LP304812</dd>
+              <dt>Arrived</dt>
+              <dd><time datetime="2026-11-09T14:10:00+05:00">09 Nov 2026, 14:10</time></dd>
+            </dl>
+            <div class="pickup">
+              <p>Your pickup code</p>
+              <p class="pickup-code">K7M4Q2</p>
+              <p>Show this code to staff at the mailroom desk.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Campus Mailroom · Assignment 1 · Fictional sample records.</p>
+  </footer>
+</body>
+</html>

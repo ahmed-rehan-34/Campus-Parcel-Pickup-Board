@@ -1,6 +1,6 @@
 # Campus Parcel Pickup Board: design review
 
-Status: design approved and palette locked by the student on 10 November 2026. Workflow rules, layouts, IBM Plex typography and the three implementation subphases are approved. Use the final palette below unless the student explicitly requests a change. Subphase 1 HTML is built and checked, ready for student review. CSS and application JavaScript have not started.
+Status: design approved and palette locked by the student on 10 November 2026. Workflow rules, layouts, IBM Plex typography and the three implementation subphases are approved. Use the final palette below unless the student explicitly requests a change. HTML and responsive CSS are built and checked; the styled interface is ready for review. Application JavaScript has not started.
 
 Open [design-artifact.html](design-artifact.html) in a browser for the visual review: coloured desktop and mobile mockups, typography, components and feedback states. It is a static design artifact with no parcel functionality. This document holds the supporting workflow details.
 
@@ -186,7 +186,7 @@ These are colour calculations, not a completed browser accessibility test. Keep 
 
 Body line height is approximately 1.5. Use a spacing scale of 4, 8, 12, 16, 24 and 32px. Controls have at least 44px height. Use 4px corner radii, 1px borders and no shadows. Buttons keep their size during hover/focus; no animations are needed.
 
-Use local font files during implementation if available from the official distribution, preserve their licence and record their source. Provide system sans-serif and monospace fallbacks so a failed font load never blocks use of the app. Font assets have not been downloaded yet.
+The application now includes local IBM Plex Sans 400/500/600 and IBM Plex Mono 400/500 WOFF2 files from [IBM's official repository](https://github.com/IBM/plex). Source information and unmodified SIL Open Font License files are in `assets/fonts/`. The stylesheet uses system sans-serif and monospace fallbacks and `font-display: swap`, so text remains usable while fonts load. The separate design artifact still uses Google Fonts.
 
 ### Components
 
@@ -279,8 +279,16 @@ The student has approved the workflow, layout and final palette. Start implement
 
 ## 10. HTML subphase review
 
-`index.html` now contains the semantic page structure, logging and lookup forms, five representative staff records covering all statuses, a sample activity list and hidden pickup/return/result markup. Both view sections are visible while reviewing the unstyled HTML; JavaScript will later enforce the initial Staff view and switching behaviour. Dynamic action buttons remain disabled. The HTML contains no CSS, application scripts or comments.
+Subphase 1 added the semantic page structure, logging/lookup forms, five representative staff records covering all statuses, a sample activity list and hidden pickup/return/result markup. Both view sections remain visible for review; JavaScript will later enforce the initial Staff view and switching behaviour. Dynamic action buttons remain disabled. In subphase 2 the HTML was linked to the external stylesheet; it still has no inline CSS or application scripts.
 
 All 79 browser checks passed in headless Chrome on 10 November 2026, covering labels/references, unique IDs, heading/list structure, timestamps, native form validation and field focus. Student ID and tracking patterns reject malformed values; pickup fields accept six letters/digits in either case. Valid submissions currently use normal browser navigation without saving data. Trimming, duplicate checks, code comparison and application state remain part of subphase 3.
 
-Next review: inspect the structure in the browser and the source, then move to subphase 2 (CSS/responsive design). The five fixed-date sample rows demonstrate markup only; the approved eight-record dataset with relative dates will replace them in subphase 3.
+The five fixed-date sample rows demonstrate markup only; the approved eight-record dataset with relative dates will replace them in subphase 3.
+
+## 11. CSS and responsiveness review
+
+`css/style.css` applies the locked palette, local IBM Plex fonts, 300px desktop form column, register rows, status labels, controls and inline panels. Grid switches to one column at 900px; filters, parcel details and lookup controls stack at 600px. Text and tracking numbers wrap within their containers. Hidden markup stays hidden, controls have a 44px minimum height, and visible keyboard outlines/skip navigation are included. Disabled action buttons retain the orange fill and use dashed borders during this static review.
+
+All 48 CSS/browser checks passed in headless Chrome on 10 November 2026. Tested widths were 320, 360, 600, 601, 768, 900, 901 and 1280px, including long tracking text, revealed inline panels and 200% text size at 360px. Local font loading, hidden states, native validation and Tab navigation to the skip link/first field also passed. The review captures in `assets/screenshots/css-*.png` show the current static interface, not completed parcel workflows. Desktop, mobile and student-result captures were visually inspected.
+
+Next: student review of the styled interface, then subphase 3 (JavaScript and workflow testing). Screen-reader behaviour, full workflow keyboard checks and final submission screenshots remain part of the final review.

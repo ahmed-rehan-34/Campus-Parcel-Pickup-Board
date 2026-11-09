@@ -1,0 +1,20 @@
+IBM Plex font assets
+
+Source: IBM's official Plex repository, https://github.com/IBM/plex
+Downloaded: 10 November 2026
+The font files are unmodified WOFF2 files from the master branch.
+
+IBM Plex Sans: Regular (400), Medium (500), SemiBold (600)
+https://github.com/IBM/plex/tree/master/packages/plex-sans/fonts/complete/woff2
+Local files: IBMPlexSans-Regular.woff2, IBMPlexSans-Medium.woff2,
+IBMPlexSans-SemiBold.woff2
+Licence: LICENSE-Sans.txt, copied from packages/plex-sans/LICENSE.txt.
+
+IBM Plex Mono: Regular (400), Medium (500)
+https://github.com/IBM/plex/tree/master/packages/plex-mono/fonts/complete/woff2
+Local files: IBMPlexMono-Regular.woff2, IBMPlexMono-Medium.woff2
+Licence: LICENSE-Mono.txt, copied from packages/plex-mono/LICENSE.txt.
+
+Copyright 2017 IBM Corp. Reserved Font Name: Plex.
+Both families are distributed under the SIL Open Font License 1.1.
+Keep the licence files with the fonts when distributing the project.

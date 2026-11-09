@@ -5,21 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A campus mailroom board for parcel arrivals and pickups.">
   <title>Campus Parcel Pickup Board</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="app-header">
-    <p class="brand">Campus Mailroom</p>
-    <h1>Parcel pickup board</h1>
-    <div class="view-switch" role="group" aria-label="Choose a view">
-      <button type="button" id="staff-view-button" aria-pressed="true" aria-controls="staff-view" disabled>Staff</button>
-      <button type="button" id="student-view-button" aria-pressed="false" aria-controls="student-view" disabled>Student</button>
+    <div class="header-content">
+      <div>
+        <p class="brand">Campus Mailroom</p>
+        <h1>Parcel pickup board</h1>
+      </div>
+      <div class="view-switch" role="group" aria-label="Choose a view">
+        <button type="button" id="staff-view-button" aria-pressed="true" aria-controls="staff-view" disabled>Staff</button>
+        <button type="button" id="student-view-button" aria-pressed="false" aria-controls="student-view" disabled>Student</button>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <p id="structure-note">HTML structure preview: both views are shown for review. Forms use browser validation; parcel actions and view switching are not connected yet.</p>
+    <p id="structure-note">Interface preview: both views are shown for review. Forms use browser validation; parcel actions and view switching are not connected yet.</p>
 
     <section id="staff-view" aria-labelledby="staff-heading">
       <h2 id="staff-heading">Staff view</h2>

@@ -2,7 +2,7 @@
 
 A planned web app for a campus mailroom. Staff will log parcels as they arrive, students will check whether theirs has shown up, and pickups will be confirmed with a per-parcel pickup code. Assignment 1 will use HTML, CSS and vanilla JavaScript in the browser.
 
-**Current status:** HTML structure is implemented and checked, ready for student review. Open [index.html](index.html) for the unstyled page, or [the design preview](design-artifact.html) for the approved visual target. The palette is locked. CSS/responsive design and JavaScript functionality have not started; the application cannot yet log, search or collect parcels.
+**Current status:** HTML and responsive CSS are implemented and checked, ready for student review. Open [index.html](index.html) for the styled interface, or [the design preview](design-artifact.html) for the approved visual target. The locked palette and local IBM Plex fonts are applied. JavaScript functionality has not started; the application cannot yet log, search or collect parcels.
 
 **Confirmed assignment idea:** Campus Parcel Pickup Board, as confirmed by the student. No additional instructor rule or data variant applies. A numeric idea ID has not been supplied; the project will use this confirmed topic.
 
@@ -41,7 +41,7 @@ Two users, one page (switched with a view toggle; real login is a possible later
 
 ## Features
 
-These features are approved for implementation. The HTML forms, native validation and representative parcel markup exist; dynamic behaviour remains pending. The overdue threshold is seven elapsed days; Unclaimed parcels will remain eligible for pickup until Returned. See DESIGN.md for validation and workflow rules.
+These features are approved for implementation. The HTML forms, native validation, responsive styling and representative parcel markup exist; dynamic behaviour remains pending. The overdue threshold is seven elapsed days; Unclaimed parcels will remain eligible for pickup until Returned. See DESIGN.md for validation and workflow rules.
 
 - **Parcel arrival logging.** A form for staff: recipient name, student ID, courier, tracking number, optional note. Browser validation handles required fields and input formats; the arrival timestamp is stamped automatically.
 - **Status board.** Every parcel shows its current state — Arrived, Notified, Collected, Unclaimed or Returned — as a colour-coded badge.
@@ -63,13 +63,13 @@ Deliberately boring, per the assignment rules:
 | Styling | Plain CSS3 | CSS Grid for the page layout, Flexbox for controls and parcel rows, two media-query breakpoints |
 | Logic | Vanilla JavaScript (ES6) | Arrays, objects, functions, conditionals, DOM events, `setInterval` for the simulated feed |
 | Data | In-memory JS arrays | One for parcels, one for audit events; seeded with 6+ sample parcels. A real API replaces this in Assignment 2 |
-| Fonts/icons | IBM Plex Sans, IBM Plex Mono; text badges | Sans for the interface; Mono for tracking numbers, parcel IDs and timestamps. Include font attribution when assets are added; provide system fallbacks |
+| Fonts/icons | Local IBM Plex Sans and IBM Plex Mono; text badges | Sans for the interface; Mono for tracking numbers, parcel IDs and timestamps. Font sources/licences are included, with system fallbacks |
 
 Nothing to install. No `node_modules`, no build step.
 
 ## Project structure
 
-Application structure below: `index.html` exists; `css/`, `js/` and screenshot assets are planned for later subphases. The repository also contains `AGENTS.md`, the approved `DESIGN.md` and `design-artifact.html`.
+`index.html`, `css/style.css`, local font assets and CSS review screenshots exist. `js/` is planned for subphase 3. The repository also contains `AGENTS.md`, the approved `DESIGN.md` and `design-artifact.html`.
 
 ```
 Assignment-1/
@@ -80,7 +80,8 @@ Assignment-1/
 │   ├── data.js         # sample parcels + starting audit entries (the seed records)
 │   └── app.js          # state transitions, code check, filtering, rendering, simulated feed
 ├── assets/
-│   └── screenshots/    # desktop / tablet / mobile captures for submission
+│   ├── fonts/          # local IBM Plex WOFF2 files, source note and licences
+│   └── screenshots/    # CSS review captures; final submission captures follow
 └── README.md
 ```
 
@@ -106,8 +107,8 @@ The pickup code is a short random string generated when the parcel is logged. In
 | Planning | Scope approved | Staff/student workflows and browser-only Assignment 1 scope agreed |
 | Analysis | Rules approved | Validation, status transitions, eight-record sample set and expected interaction outcomes documented in DESIGN.md; verify during implementation |
 | Design | Approved; palette locked | Use the final colours, typography, wireframes and component states |
-| Implementation | Subphase 1 built; awaiting review | Review HTML structure, then proceed to CSS/responsive design and JavaScript |
-| Testing | HTML/native validation checks passed | Continue with responsive, keyboard and workflow checks as those features are built |
+| Implementation | Subphases 1 and 2 built; awaiting CSS review | Review the responsive interface, then proceed to JavaScript/workflow testing |
+| Testing | HTML/native validation and CSS browser checks passed | Test JavaScript workflows and complete the final accessibility review in subphase 3 |
 | Deployment/submission | Not started | Choose a permitted demonstration/hosting route, add screenshots and exact run instructions, and prepare the walkthrough |
 
 Before starting each phase, present its plan and expected deliverables, then agree on the work together. Update this table only when there is evidence of completion. Testing will accompany implementation, followed by a final review.
@@ -162,7 +163,9 @@ Work in three subphases. Present the scope before each one, implement and check 
 
 Testing accompanies each subphase. Finish with an assignment-requirements review and walkthrough; deployment/submission remains the next WDLC task.
 
-Subphase 1 verification: 79 browser checks passed in headless Chrome on 10 November 2026. Checks covered unique IDs, label/help references, heading order, definition/list structure, valid timestamps, native validation, focus on a form field, initially hidden student results and terminal parcel rows without actions. CSS responsiveness, full keyboard walkthrough and JavaScript workflows are not yet tested.
+Subphase 1 verification: 79 browser checks passed in headless Chrome on 10 November 2026. Checks covered unique IDs, label/help references, heading order, definition/list structure, valid timestamps, native validation, focus on a form field, initially hidden student results and terminal parcel rows without actions.
+
+Subphase 2 verification: all 48 checks passed in headless Chrome on 10 November 2026. Widths tested: 320, 360, 600, 601, 768, 900, 901 and 1280px. Checks covered the expected column changes, no horizontal page overflow, 44px controls, loaded local fonts, hidden panels, long tracking-number wrapping, open inline panels, 200% text size at 360px, keyboard access to the skip link/first field and native required-field validation. Desktop/mobile/student screenshots were also visually reviewed. This is not a full screen-reader audit or a completed JavaScript workflow test.
 
 ## Client vs server
 
@@ -179,41 +182,43 @@ Possible backend extensions, subject to the later assignment briefs:
 
 ## Running the app
 
-To review the current HTML structure:
+To review the styled static interface:
 
 1. Download or clone this repository and open its folder.
 2. Open `index.html` in a modern browser.
 
-Both Staff and Student sections are visible for this structural review. Five fictional parcel rows demonstrate the five statuses; the eight-record JavaScript dataset will be added in subphase 3. Student results and inline confirmation forms are present but initially hidden. Buttons that require JavaScript are disabled.
+Both Staff and Student sections are visible for this review. Above 900px, the logging form sits beside the register; at 900px and below they stack; at 600px and below filters and parcel details also stack. Five fictional parcel rows demonstrate the five statuses; the eight-record JavaScript dataset will be added in subphase 3. Student results and inline confirmation forms are styled but initially hidden. Buttons that require JavaScript are disabled, with dashed borders on parcel actions.
 
 Try submitting an empty logging form, an invalid student ID such as `2024-01`, or a tracking number containing spaces. The browser blocks these inputs. A valid form currently performs normal browser navigation to the page anchor; it does not save a parcel or produce search results. Duplicate tracking detection, whitespace trimming, code comparison and status changes will be added in subphase 3. Refreshing restores the static sample markup.
 
-No build step, package installation, CSS, font download or application JavaScript is needed for this subphase. Run instructions will be updated as functionality is added.
+No build step, package installation or internet connection is needed to view `index.html`. Keep `css/` and `assets/fonts/` alongside the HTML so its stylesheet and fonts load correctly. Run instructions will be updated as functionality is added.
 
 ## Screenshots
 
-*(Add captures here before submission — one per breakpoint.)*
+Current captures show the CSS review stage, before JavaScript. The student capture temporarily reveals the sample result using browser test tools; it is not evidence of a working search. Final submission captures will be taken after subphase 3.
 
 | Desktop | Tablet | Mobile |
 |---------|--------|--------|
-| `assets/screenshots/desktop.png` | `assets/screenshots/tablet.png` | `assets/screenshots/mobile.png` |
+| [Desktop](assets/screenshots/css-desktop.png) | [Tablet](assets/screenshots/css-tablet.png) | [Mobile](assets/screenshots/css-mobile.png) |
+
+[Student result style](assets/screenshots/css-student.png)
 
 ## Assignment requirements checklist
 
-HTML structure and native validation are implemented. Styling, dynamic behaviour, the full sample dataset and final submission evidence remain pending.
+HTML structure, native validation and responsive styling are implemented. Dynamic behaviour, the full sample dataset and final submission evidence remain pending.
 
 | Requirement | Where it lives |
 |-------------|----------------|
 | Semantic HTML, accessible labels | Implemented in `index.html`: sections, forms, fieldsets, labels, lists, definition lists, timestamps and ordered headings |
 | Form with browser validation | Implemented: required fields, student ID/tracking/code patterns and length limits |
-| Flexbox/Grid + 2 breakpoints | `style.css` — grid page shell, flex controls/rows, `@media (max-width: 900px)` and `(max-width: 600px)` |
+| Flexbox/Grid + 2 breakpoints | Implemented in `css/style.css`: Grid page shell, Flexbox controls/rows, 900px and 600px breakpoints |
 | Variables, functions, arrays, conditionals, DOM events | `app.js` throughout |
 | Two+ meaningful interactions | Code verification, status filtering/search, overdue flagging, simulated feed |
 | 6+ sample records | Pending: eight seed parcels in `data.js`; HTML currently has five representative records |
 | Empty/invalid input handling | Native validation implemented; dynamic errors and empty-result handling pending |
 | Assigned idea and instructor rule/data variant | Campus Parcel Pickup Board confirmed by the student; no additional rule/data variant |
 | Brief wireframe and design note; client/server distinction | Approved in DESIGN.md and this README |
-| Setup instructions and screenshots | HTML review steps available; final screenshots and functional run checks pending |
+| Setup instructions and screenshots | Static interface review steps and CSS screenshots available; final screenshots and functional checks pending |
 | GitHub source and working URL or permitted demonstration | Pending; choose the submission route and prepare a small live change |
 | AI disclosure, reused assets and no private data | Keep disclosure current; use fictional student records |
 
@@ -223,6 +228,6 @@ Keep the same assigned topic across all three assignments, as required by the PD
 
 ## Attribution and AI disclosure
 
-- AI assistance has been used to prepare the documentation/design preview, build the HTML structure and check it in Chrome. The student must review and understand this code before proceeding and be able to explain or modify it live. CSS and application JavaScript have not been written yet.
-- Record any reused code or assets and their sources if they are introduced. The approved fonts are IBM Plex Sans and IBM Plex Mono; add their source and licence when font assets are included. No application libraries are planned.
+- AI assistance has been used for documentation/design, HTML, responsive CSS and browser checks. The student must review and understand the code and be able to explain or modify it live. Application JavaScript has not been written yet.
+- Fonts: [IBM Plex by IBM](https://github.com/IBM/plex), copied unmodified from the official repository under the SIL Open Font License 1.1. The five local WOFF2 files, source note and both font-family licences are included in `assets/fonts/`. The design preview uses Google Fonts; the application uses local files. No application libraries are used.
 - Use fictional sample records and do not commit credentials or private student data.

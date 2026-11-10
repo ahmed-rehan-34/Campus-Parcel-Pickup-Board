@@ -1,127 +1,66 @@
 # Campus Parcel Pickup Board
 
-A small web app for the campus mailroom. Staff log parcels as they arrive, students check whether theirs has shown up, and pickups are confirmed with a per-parcel pickup code. Everything runs in the browser — no backend, no frameworks, just HTML, CSS and vanilla JavaScript.
+A single-page campus mailroom app built with HTML, CSS and vanilla JavaScript. Staff log arrivals and confirm pickups; students look up their deliveries.
 
-**Course:** Web Engineering (5th Semester, BESE-15)
-**Assignment:** 1 of 3 — client-side application
-**Assigned idea:** Campus Parcel Pickup Board (topic bank, page 4)
-**Instructor variant:** *(add the extra rule or data variant given to you here)*
-**Due:** Friday, 30 October 2026
+**Assignment idea:** Campus Parcel Pickup Board. No additional rule or data variant applies.
 
-## Table of contents
+All three implementation subphases are built. Manual verification and submission remain.
 
-- [The problem](#the-problem)
-- [Who it's for](#who-its-for)
-- [Features](#features)
-- [Tech stack](#tech-stack)
-- [Project structure](#project-structure)
-- [How a parcel moves through the system](#how-a-parcel-moves-through-the-system)
-- [Design note (WDLC)](#design-note-wdlc)
-- [Wireframe](#wireframe)
-- [Client vs server](#client-vs-server)
-- [Running the app](#running-the-app)
-- [Screenshots](#screenshots)
-- [Assignment requirements checklist](#assignment-requirements-checklist)
-- [What's planned for later assignments](#whats-planned-for-later-assignment-s)
-- [Attribution and AI disclosure](#attribution-and-ai-disclosure)
+## Run the app
 
-## The problem
+1. Download or clone the repository.
+2. Open `index.html` in a modern browser with JavaScript enabled.
 
-Our campus mailroom tracks parcel arrivals on paper. Students find out their package arrived only when they happen to walk past and ask, parcels sit unclaimed for weeks, and there's no record of who collected what or when. When something goes missing, nobody can reconstruct what happened.
+No installation, build step, server or internet connection is needed. Keep the `css/`, `js/` and `fonts/` folders alongside `index.html`.
 
-The board replaces the paper log with a single shared view: what arrived, who's been notified, what's still sitting on the shelf, and a history of every action taken on every parcel.
-
-## Who it's for
-
-Two users, one page (switched with a view toggle — real login arrives in Assignment 2):
-
-- **Mailroom staff**, who log incoming parcels, notify recipients, verify pickup codes at the desk, and deal with unclaimed items.
-- **Students**, who look themselves up by name or student ID, see whether a parcel is waiting, and get the pickup code to show at the desk.
+The app starts with eight fictional parcels. Changes are held in browser memory and reset on refresh; separate browsers do not share records.
 
 ## Features
 
-- **Parcel arrival logging.** A form for staff: recipient name, student ID, courier, tracking number, optional note. Browser validation handles required fields and input formats; the arrival timestamp is stamped automatically.
-- **Status board.** Every parcel shows its current state — Arrived, Notified, Collected, Unclaimed or Returned — as a colour-coded badge.
-- **Notification state.** Staff mark a parcel "notified" once the student has been told (simulated for now — no real email/SMS in a browser-only app).
-- **Pickup code verification.** Each parcel gets a code generated at logging time. At the desk, staff enter the code the student presents; a match moves the parcel to Collected, a mismatch shows an error and is written to the audit trail. This is a front-end simulation for now — see [Client vs server](#client-vs-server) for why that's not real security yet.
-- **Unclaimed parcel handling.** Parcels that sit past a threshold (say, 7 days) are automatically flagged Unclaimed. Staff can then mark them Returned to sender.
-- **Audit trail.** A running log of every event — logged, notified, code check passed or failed, collected, flagged unclaimed, returned — each with a timestamp. Visible to staff.
-- **Search and filter.** Filter the board by status and search by recipient name or student ID.
-- **Simulated live updates.** A `setInterval`-driven feed drops in new parcel arrivals as if other staff were logging them, so the board visibly changes over time. This stands in for the real API in Assignment 2.
-- **Edge cases handled.** Empty or malformed form submissions are blocked by browser validation, wrong pickup codes show an error (and get logged), already-collected parcels can't be collected twice, and a board with no matching results shows a "no parcels found" state rather than a blank space.
+- Staff and Student views, switched from the header.
+- Parcel logging with required fields, format checks and duplicate tracking detection.
+- Search by name or student ID, combined with status filters.
+- Six-character pickup codes, verified before collection.
+- Seven-day overdue flagging, late collection and confirmed returns.
+- Timestamped activity history.
 
-## Tech stack
-
-Deliberately boring, per the assignment rules:
-
-| Layer | Choice | Why |
-|-------|--------|-----|
-| Markup | Semantic HTML5 | `header`, `main`, `section`, `form`, `fieldset`, `label`, `table` — accessibility marks depend on it |
-| Styling | Plain CSS3 | CSS Grid for the page layout, Flexbox for cards and rows, two media-query breakpoints |
-| Logic | Vanilla JavaScript (ES6) | Arrays, objects, functions, conditionals, DOM events, `setInterval` for the simulated feed |
-| Data | In-memory JS arrays | One for parcels, one for audit events; seeded with 6+ sample parcels. A real API replaces this in Assignment 2 |
-| Fonts/icons | System fonts, text badges | No external assets to break or attribute |
-
-Nothing to install. No `node_modules`, no build step.
+Add new arrivals yourself using the Staff logging form. Parcel statuses are Arrived, Notified, Collected, Unclaimed and Returned. Collected/Returned parcels have no further actions. Internal notes stay in the Staff view.
 
 ## Project structure
 
-```
+```text
 Assignment-1/
-├── index.html          # single page: view toggle, logging form, board, audit trail
+├── index.html
 ├── css/
-│   └── style.css       # grid layout, flexbox cards, 2 breakpoints (~600px, ~900px)
+│   └── style.css
 ├── js/
-│   ├── data.js         # sample parcels + starting audit entries (the seed records)
-│   └── app.js          # state transitions, code check, filtering, rendering, simulated feed
-├── assets/
-│   └── screenshots/    # desktop / tablet / mobile captures for submission
+│   ├── data.js             # eight fictional sample parcels
+│   └── app.js              # rendering, forms, filters and workflow
+├── fonts/                  # IBM Plex files, licences and source note
+├── DESIGN.md               # approved design and workflow rules
+├── design-artifact.html    # static visual design reference
+├── TESTING.md              # manual verification checklist
 └── README.md
 ```
 
-## How a parcel moves through the system
-
-Each parcel is a record like `{ id, recipient, studentId, courier, tracking, code, status, arrivedAt, notifiedAt?, collectedAt? }`. Its status follows a fixed set of transitions — nothing can skip steps or go backwards:
-
-```
-log form ──> ARRIVED ──notify──> NOTIFIED ──code verified──> COLLECTED
-                │                   │
-                └─── 7 days old ────┴───> UNCLAIMED ──staff──> RETURNED
-```
-
-Every transition writes an entry to the audit trail, so the history of a parcel is reconstructable: when it arrived, when the student was told, which code checks succeeded or failed, and who marked it returned.
-
-The pickup code is a short random string generated when the parcel is logged. In this client-side version it's stored on the record and shown in the student view — good enough to demo the verification workflow, deliberately not treated as secret yet.
+CSS uses Grid, Flexbox and breakpoints at 900px and 600px. IBM Plex Sans is used for the interface; IBM Plex Mono is used for IDs, tracking numbers and timestamps. The locked palette and wireframes are documented in [DESIGN.md](DESIGN.md).
 
 ## Design note (WDLC)
 
-How the web development life cycle maps to this project:
+| Phase | Current position | Work remaining |
+|-------|------------------|----------------|
+| Planning | Scope approved | Staff/student workflows and browser-only Assignment 1 scope agreed |
+| Analysis | Rules approved | Validation, status transitions, eight-record sample set and expected interaction outcomes documented in DESIGN.md; verify during implementation |
+| Design | Approved; palette locked | Use the final colours, typography, wireframes and component states |
+| Implementation | All three subphases built | Student review of the running app and code |
+| Testing | Browser workflow, responsive and keyboard checks passed | Repeat the documented walkthrough; broader browser/screen-reader review remains optional follow-up |
+| Deployment/submission | Not started | Review the walkthrough and existing screenshots/run instructions; choose hosting or the permitted demonstration route and submit source |
 
-- **Planning** — Defined the two users and the core workflow (staff logs → student sees it → code check at desk → parcel collected or flagged unclaimed).
-- **Analysis** — Listed what the page must do: validated logging form, status state machine, code verification, overdue flagging, filtering, an event log. Settled on the record shape above.
-- **Design** — Sketched the wireframe below. Chose a status-board layout because colour-coded badges make parcel state scannable at a glance. Staff controls sit apart from the read-only student view.
-- **Implementation** — Built the HTML skeleton first, then the responsive CSS, then wired up JS last.
-- **Testing** — Resized through all three breakpoints, submitted bad input, tried wrong and reused pickup codes, backdated a seed parcel to watch it flag itself unclaimed.
-- **Deployment** — Static files, so any static host (GitHub Pages) or just opening `index.html` works.
+Before starting each phase, present its plan and expected deliverables, then agree on the work together. Update this table only when there is evidence of completion. Testing will accompany implementation, followed by a final review.
 
-## Wireframe
+Use beginner-level concepts: ordinary functions, arrays, objects, loops, conditionals and DOM events. Keep the code small enough to explain and modify live. The assignment prohibits generated full-site code; work in small, understood steps and disclose assistance.
 
-```
-+---------------------- DESKTOP (>900px) ----------------------+
-|  header: title + view toggle [Staff | Student]               |
-|--------------------------------------------------------------|
-|  LOG PARCEL (form)         |  BOARD (grid of parcel cards)   |
-|  recipient, id, courier,   |  filter: status + search box    |
-|  tracking, note  [log]     |  [card][card][card]             |
-|                            |  badge + age + code (student)   |
-|----------------------------+---------------------------------|
-|  PICKUP VERIFY (code box)  |  AUDIT TRAIL (event list)       |
-|  enter code -> mark picked |  timestamped entries            |
-+------------------------------------------------------------+
-
-TABLET (600–900px): form and verify side-by-side, board below, 2-col cards.
-MOBILE (<600px): everything stacks in one column, cards full-width.
-```
+The visual design should suit a campus mailroom: readable text, clear labels, simple borders and restrained flat colours. Avoid gradients, decorative dashboard statistics and repeated generic cards unless the information needs them. Status labels must remain understandable without colour. The proposed design uses a register of bordered parcel rows.
 
 ## Client vs server
 
@@ -129,49 +68,23 @@ Assignment 1 is browser-only, and one part of the topic makes that limitation wo
 
 Checking a pickup code in JavaScript isn't real security. Anyone can open DevTools and read the code straight off the parcel object. Same story for the staff/student toggle — it's a view switch, not authentication. For this stage that's acceptable: the goal is to demonstrate the workflow and the state transitions, and the README says so rather than pretending the check is safe.
 
-In Assignment 2 the trust boundary moves where it belongs:
+Possible backend extensions, subject to the later assignment briefs:
 
 - Pickup codes are generated and verified **server-side**; the client sends the code and gets back yes/no, never the code list.
 - Real **authentication** replaces the view toggle — staff and students get separate accounts and permissions.
 - Parcels and the audit trail persist in a database, and every state transition is **validated on the server** (the browser can't be trusted to enforce them).
-- The simulated feed interval becomes genuine asynchronous updates from other users' actions.
+- A shared backend can provide asynchronous updates when other staff add or change parcels.
 
-## Running the app
+## Manual verification
 
-It's a static site:
+Use the single checklist in [TESTING.md](TESTING.md) and tick each item after verifying it yourself. Refresh between tests when you need the original sample records.
 
-1. Clone the repo: `git clone <your-repo-url>` and `cd` into it.
-2. Open `index.html` in any modern browser. Done.
+For a quick pickup test, search Student ID `2024-002` to see code `K7M4Q2`. Switch to Staff, search for Hamza Ali and verify the pickup for `P-002`.
 
-Or serve it locally if you prefer: `npx serve .` or VS Code's Live Server extension. No build, no install.
-
-## Screenshots
-
-*(Add captures here before submission — one per breakpoint.)*
-
-| Desktop | Tablet | Mobile |
-|---------|--------|--------|
-| `assets/screenshots/desktop.png` | `assets/screenshots/tablet.png` | `assets/screenshots/mobile.png` |
-
-## Assignment requirements checklist
-
-| Requirement | Where it lives |
-|-------------|----------------|
-| Semantic HTML, accessible labels | `index.html` — `section`, `form`, `fieldset`, `label`, `table`, ordered headings |
-| Form with browser validation | Logging form — `required`, `pattern` on student ID / tracking |
-| Flexbox/Grid + 2 breakpoints | `style.css` — grid page shell, flex cards, `@media (max-width: 900px)` and `(max-width: 600px)` |
-| Variables, functions, arrays, conditionals, DOM events | `app.js` throughout |
-| Two+ meaningful interactions | Code verification, status filtering/search, overdue flagging, simulated feed |
-| 6+ sample records | `data.js` — 8 seeded parcels across all statuses |
-| Empty/invalid input handling | Validation, wrong-code errors, "no parcels found" empty state |
-
-## What's planned for later assignments
-
-- **Assignment 2:** real backend — server-side code generation/verification, actual login for staff and students, parcels and audit events persisted to a database, the simulated feed replaced with fetch calls.
-- **Assignment 3:** polish pass — notification delivery, tighter permissions, deployment.
+Screenshots will be taken and added by the student before submission as needed. No generated screenshot files are included.
 
 ## Attribution and AI disclosure
 
-- All HTML, CSS and JS written for this project; no templates or copied site code.
-- AI assistance: a coding assistant was used to draft this README and discuss structure/approach. All code was reviewed, understood and can be modified live.
-- No external assets, libraries or credentials are used.
+- AI assistance was used for design, documentation, HTML, CSS, JavaScript and browser checks. The student will review and verify the work and must be able to explain or modify it live.
+- Fonts are [IBM Plex by IBM](https://github.com/IBM/plex), included under the SIL Open Font License 1.1. Sources and licences are in `fonts/`.
+- All sample records are fictional. No application libraries, credentials or private student data are included.

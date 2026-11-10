@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Mailroom — Design review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#021A00; --secondary:#6FA05B; --highlight:#E2D4B8; --accent:#FF7A14; --page:#F1EDE3; --surface:#F1EDE3; --text:#021A00; --muted:#515A55; --border:#6FA05B; --on-accent:#000000; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--page); color:var(--text); font:16px/1.5 "IBM Plex Sans",Arial,sans-serif; }
+    h1,h2,h3,p { margin:0; }
+    h1 { font-size:30px; font-weight:600; line-height:1.25; }
+    h2 { font-size:24px; font-weight:600; }
+    h3 { font-size:20px; font-weight:600; }
+    a { color:var(--primary); text-underline-offset:4px; }
+    a:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
+    .mono { font-family:"IBM Plex Mono",Consolas,monospace; font-size:14px; overflow-wrap:anywhere; }
+    .muted { color:var(--muted); font-size:14px; }
+    .review-header { padding:32px max(24px,calc((100% - 1200px)/2)); border-bottom:1px solid var(--border); background:rgba(226,212,184,.35); }
+    .eyebrow { font-size:12px; font-weight:600; letter-spacing:.12em; color:var(--primary); text-transform:uppercase; margin-bottom:8px; }
+    .review-header p { margin-top:12px; max-width:760px; }
+    nav { display:flex; flex-wrap:wrap; gap:24px; margin-top:24px; font-size:14px; }
+    main { max-width:1264px; margin:auto; padding:0 32px 64px; }
+    .review-section { margin-top:48px; scroll-margin-top:24px; }
+    .section-caption { display:flex; align-items:baseline; gap:16px; margin-bottom:8px; }
+    .section-number { color:var(--primary); font-family:"IBM Plex Mono",monospace; font-size:14px; }
+    .note { color:var(--muted); margin-bottom:20px; max-width:850px; }
+    .screen { border:1px solid var(--border); background:var(--page); }
+    .screen-label { padding:8px 20px; border-bottom:1px solid var(--border); font:12px "IBM Plex Mono",monospace; color:var(--primary); background:rgba(255,122,20,.07); }
+    .app-header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px; background:var(--primary); color:var(--surface); border-top:4px solid var(--primary); border-bottom:3px solid var(--accent); }
+    .app-header h3 { font-size:24px; }
+    .brand { color:var(--highlight); font-size:12px; letter-spacing:.1em; font-weight:600; margin-bottom:4px; }
+    .view-switch { display:flex; border:1px solid var(--accent); border-radius:4px; overflow:hidden; flex-shrink:0; }
+    .view-switch span { padding:10px 18px; font-size:14px; color:var(--surface); }
+    .view-switch .active { background:var(--accent); color:var(--on-accent); }
+    .staff-layout { padding:24px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:24px; align-items:start; }
+    .panel { padding:20px; border:1px solid var(--border); background:var(--surface); }
+    .panel h3 { margin-bottom:4px; }
+    .staff-layout > .panel { background:rgba(255,122,20,.07); border-top:4px solid var(--accent); }
+    .staff-layout > .panel h3, .board > h3 { color:var(--primary); }
+    .staff-layout > .panel .muted, .staff-layout > .panel .hint { color:var(--primary); }
+    .field { margin-top:16px; }
+    .field-label { font-size:14px; font-weight:500; display:block; margin-bottom:6px; }
+    .input { min-height:44px; padding:10px 12px; border:1px solid var(--muted); border-radius:4px; background:var(--surface); font-size:16px; }
+    .placeholder { color:var(--muted); }
+    .textarea { min-height:76px; }
+    .hint { margin-top:4px; font-size:12px; color:var(--muted); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border:1px solid var(--accent); border-radius:4px; font-size:14px; font-weight:500; line-height:1.4; color:var(--on-accent); background:var(--accent); }
+    .btn.primary { border-color:var(--text); font-weight:600; }
+    .btn.full { width:100%; margin-top:20px; }
+    .toolbar { display:flex; gap:12px; align-items:end; margin:16px 0 12px; padding:16px; background:rgba(255,122,20,.07); border-top:3px solid var(--secondary); }
+    .toolbar .field { margin:0; flex:1; min-width:0; }
+    .toolbar .status-filter { flex:0 0 160px; }
+    .select { display:flex; justify-content:space-between; gap:16px; }
+    .register { border:1px solid var(--border); margin-top:12px; background:var(--surface); }
+    .parcel { padding:20px; border-bottom:1px solid var(--border); }
+    .parcel:last-child { border-bottom:0; }
+    .parcel-heading { display:flex; gap:12px; justify-content:space-between; align-items:start; }
+    .parcel-name { font-size:17px; font-weight:600; }
+    .parcel-name .mono { font-size:12px; font-weight:400; margin-right:8px; color:var(--muted); }
+    .recipient-id { color:var(--muted); font-size:14px; margin-top:2px; }
+    .badge { display:inline-block; padding:3px 8px; border:1px solid var(--border); border-radius:4px; font-size:12px; font-weight:500; white-space:nowrap; }
+    .badge.notified { background:var(--highlight); border-color:var(--highlight); }
+    .badge.unclaimed { background:var(--highlight); border:2px solid var(--accent); color:var(--primary); }
+    .badge.collected { background:var(--primary); color:var(--surface); border-color:var(--primary); }
+    .badge.returned { color:var(--muted); background:var(--page); }
+    .details { display:flex; gap:24px; margin:14px 0; flex-wrap:wrap; }
+    .detail-label { display:block; font-size:12px; color:var(--muted); margin-bottom:2px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .verify { border-top:1px solid var(--border); margin-top:16px; padding:16px; background:rgba(226,212,184,.3); }
+    .verify-line { display:flex; flex-wrap:wrap; gap:8px; }
+    .verify-line .input { min-width:140px; flex:1; }
+    .feedback { padding:10px 12px; margin-top:12px; border-left:3px solid var(--primary); font-size:14px; color:var(--primary); background:rgba(255,122,20,.07); }
+    .feedback.error { border-color:var(--accent); color:var(--text); background:rgba(255,122,20,.1); }
+    .activity { margin:0 24px 24px; border-top:3px solid var(--secondary); padding:20px; background:rgba(255,122,20,.04); }
+    .activity h3 { color:var(--primary); }
+    .activity-row { display:flex; gap:20px; padding:12px 0; border-bottom:1px solid var(--border); font-size:14px; flex-wrap:wrap; }
+    .activity-row time, .activity .muted { color:var(--primary); }
+    .student-body { max-width:860px; margin:24px auto; padding:32px 24px; background:rgba(255,122,20,.05); border-top:3px solid var(--secondary); }
+    .student-body h3 { font-size:24px; color:var(--primary); }
+    .student-body > .muted { color:var(--primary); }
+    .search-line { display:flex; gap:12px; }
+    .search-line .input { flex:1; }
+    .result-heading { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-top:32px; }
+    .pickup { background:var(--highlight); border-left:4px solid var(--accent); padding:16px; margin-top:16px; }
+    .pickup-code { font:500 24px/1.4 "IBM Plex Mono",monospace; letter-spacing:.08em; margin:4px 0; }
+    .mobile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,380px)); justify-content:center; gap:32px; align-items:start; }
+    .mobile .app-header { display:block; padding:20px 16px; }
+    .mobile .app-header h3 { font-size:22px; }
+    .mobile .view-switch { width:max-content; margin-top:16px; }
+    .mobile .staff-layout { display:block; padding:16px; }
+    .mobile .panel { padding:16px; }
+    .mobile .board { margin-top:24px; }
+    .mobile .toolbar { display:block; }
+    .mobile .toolbar .field + .field { margin-top:12px; }
+    .mobile .parcel { padding:16px; }
+    .mobile .parcel-name .mono { display:block; margin-bottom:4px; }
+    .mobile .details { display:block; }
+    .mobile .details > div { margin-bottom:12px; }
+    .mobile .student-body { padding:24px 16px; }
+    .mobile .search-line,.mobile .result-heading { display:block; }
+    .mobile .search-line .btn { width:100%; margin-top:12px; }
+    .mobile .result-heading .input { margin-top:12px; }
+    .mobile .activity { margin:8px 16px 20px; }
+    .swatches { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+    .swatch { border:1px solid var(--border); background:var(--surface); padding:12px; font-size:14px; }
+    .colour { height:48px; margin-bottom:10px; border:1px solid var(--border); background:var(--swatch); }
+    .spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .sample-line { margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
+    .empty { border:1px dashed var(--muted); margin-top:20px; padding:24px; text-align:center; }
+    .phases { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); margin-top:20px; background:var(--surface); }
+    .phase { padding:24px; border-right:1px solid var(--border); background:rgba(255,122,20,.04); }
+    .phase:last-child { border:0; }
+    .phase h3 { margin:8px 0; }
+    .review-footer { border-top:1px solid var(--border); margin-top:40px; padding-top:20px; font-size:14px; color:var(--muted); }
+    @media(max-width:900px) { .staff-layout { grid-template-columns:1fr; } .phases { grid-template-columns:1fr; } .phase { border-right:0; border-bottom:1px solid var(--border); } }
+    @media(max-width:600px) { main { padding:0 16px 40px; } .review-header { padding:24px 16px; } .app-header { align-items:start; flex-direction:column; padding:20px 16px; } .staff-layout { padding:16px; } .toolbar,.search-line,.result-heading { display:block; } .toolbar .field + .field { margin-top:12px; } .search-line .btn { width:100%; margin-top:12px; } .result-heading .input { margin-top:12px; } .details { display:block; } .details > div { margin-bottom:12px; } .mobile-grid,.spec-grid { grid-template-columns:1fr; } .swatches { grid-template-columns:repeat(2,1fr); } .section-caption { display:block; } .parcel-name .mono { display:block; } }
+    @media print { nav { display:none; } .review-section { break-before:page; } .screen,.panel,.parcel,.swatch { break-inside:avoid; } body { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+  </style>
+</head>
+<body>
+  <header class="review-header">
+    <div class="eyebrow">Assignment 1 / Final design · Palette locked</div>
+    <h1>Campus Parcel Pickup Board</h1>
+    <p>The approved visual design with the palette locked on 10 November 2026. All screens and controls below are static design samples; parcel actions do not run.</p>
+    <nav aria-label="Design sections"><a href="#staff">Staff desktop</a><a href="#student">Student desktop</a><a href="#mobile">Mobile layouts</a><a href="#components">Colours &amp; states</a><a href="#implementation">Implementation plan</a></nav>
+  </header>
+  <main>
+    <section class="review-section" id="staff">
+      <div class="section-caption"><span class="section-number">01 / STAFF</span><h2>The mailroom workspace</h2></div>
+      <p class="note">Log arrivals on the left; scan and process parcels on the right. One pickup form is shown open so you can review its design.</p>
+      <div class="screen">
+        <div class="screen-label">DESKTOP · narrows to a stacked tablet layout when you resize the browser</div>
+        <header class="app-header"><div><div class="brand">CAMPUS MAILROOM</div><h3>Parcel pickup board</h3></div><div class="view-switch"><span class="active">Staff</span><span>Student</span></div></header>
+        <div class="staff-layout">
+          <section class="panel"><h3>Log a parcel</h3><p class="muted">Required fields are marked *.</p>
+            <div class="field"><span class="field-label">Recipient name *</span><div class="input placeholder">e.g. Ayesha Khan</div></div>
+            <div class="field"><span class="field-label">Student ID *</span><div class="input placeholder">2024-001</div><p class="hint">Four digits, a hyphen, then three digits.</p></div>
+            <div class="field"><span class="field-label">Courier *</span><div class="input placeholder">e.g. TCS</div></div>
+            <div class="field"><span class="field-label">Tracking number *</span><div class="input placeholder mono">e.g. TCS104826</div></div>
+            <div class="field"><span class="field-label">Note <span class="muted">(optional)</span></span><div class="input textarea"></div><p class="hint">Visible to staff only.</p></div>
+            <span class="btn primary full">Log parcel</span>
+          </section>
+          <section class="board"><h3>Parcel register</h3>
+            <div class="toolbar"><div class="field"><span class="field-label">Search name or student ID</span><div class="input placeholder">Search parcels</div></div><div class="field status-filter"><span class="field-label">Status</span><div class="input select">All statuses <span>⌄</span></div></div></div>
+            <p class="muted">Showing 3 sample parcels for this design</p>
+            <div class="register">
+              <article class="parcel"><div class="parcel-heading"><div><div class="parcel-name"><span class="mono">P-001</span>Ayesha Khan</div><p class="recipient-id">Student ID · 2024-001</p></div><span class="badge">Arrived</span></div>
+                <div class="details"><div><span class="detail-label">Courier / tracking</span>TCS · <span class="mono">TCS104826</span></div><div><span class="detail-label">Arrived</span><span class="mono">10 Nov 2026, 09:20</span></div></div><span class="btn">Mark notified</span>
+              </article>
+              <article class="parcel"><div class="parcel-heading"><div><div class="parcel-name"><span class="mono">P-002</span>Hamza Ali</div><p class="recipient-id">Student ID · 2024-002</p></div><span class="badge notified">Notified</span></div>
+                <div class="details"><div><span class="detail-label">Courier / tracking</span>Leopards · <span class="mono">LP304812</span></div><div><span class="detail-label">Arrived</span><span class="mono">09 Nov 2026, 14:10</span></div></div>
+                <div class="verify"><span class="field-label">Pickup code</span><div class="verify-line"><div class="input placeholder mono">Enter student's code</div><span class="btn primary">Confirm pickup</span><span class="btn">Cancel</span></div><p class="hint">Check the code presented by the student.</p></div>
+              </article>
+              <article class="parcel"><div class="parcel-heading"><div><div class="parcel-name"><span class="mono">P-003</span>Sara Ahmed</div><p class="recipient-id">Student ID · 2024-003</p></div><span class="badge unclaimed">Unclaimed</span></div>
+                <div class="details"><div><span class="detail-label">Courier / tracking</span>M&amp;P · <span class="mono">MP208193</span></div><div><span class="detail-label">Arrived · 8 days ago</span><span class="mono">02 Nov 2026, 11:35</span></div></div><div class="actions"><span class="btn">Verify pickup</span><span class="btn">Return to sender</span></div>
+              </article>
+            </div>
+          </section>
+        </div>
+        <section class="activity"><h3>Activity log</h3><div class="activity-row"><time class="mono">10 Nov 2026, 09:20</time><span class="mono">P-001</span><span>Parcel logged</span></div><div class="activity-row"><time class="mono">10 Nov 2026, 09:15</time><span class="mono">P-002</span><span>Recipient marked as notified</span></div></section>
+      </div>
+    </section>
+    <section class="review-section" id="student">
+      <div class="section-caption"><span class="section-number">02 / STUDENT</span><h2>Find a parcel and collect it</h2></div>
+      <p class="note">A narrower view with no staff tools. This sample shows a successful search; the initial view will show lookup guidance instead.</p>
+      <div class="screen"><div class="screen-label">STUDENT · search result state</div>
+        <header class="app-header"><div><div class="brand">CAMPUS MAILROOM</div><h3>Parcel pickup board</h3></div><div class="view-switch"><span>Staff</span><span class="active">Student</span></div></header>
+        <div class="student-body"><h3>Find your parcel</h3><p class="muted">Look up your deliveries by name or student ID.</p>
+          <div class="field"><span class="field-label">Name or student ID</span><div class="search-line"><div class="input">2024-002</div><span class="btn primary">Find parcels</span></div></div>
+          <div class="result-heading"><p>1 parcel for <strong>2024-002</strong></p><div class="input select">All statuses <span>⌄</span></div></div>
+          <div class="register"><article class="parcel"><div class="parcel-heading"><div><div class="parcel-name"><span class="mono">P-002</span>Hamza Ali</div><p class="recipient-id">Student ID · 2024-002</p></div><span class="badge notified">Notified</span></div>
+            <div class="details"><div><span class="detail-label">Courier / tracking</span>Leopards · <span class="mono">LP304812</span></div><div><span class="detail-label">Arrived</span><span class="mono">09 Nov 2026, 14:10</span></div></div>
+            <div class="pickup"><p class="field-label">Your pickup code</p><p class="pickup-code">K7M4Q2</p><p>Show this code to staff at the mailroom desk.</p></div>
+          </article></div>
+        </div>
+      </div>
+    </section>
+    <section class="review-section" id="mobile">
+      <div class="section-caption"><span class="section-number">03 / MOBILE</span><h2>The same tasks, one column</h2></div>
+      <p class="note">Narrow previews show the intended reading order. On tablet the form and register also stack; on mobile filters and parcel details stack too.</p>
+      <div class="mobile-grid">
+        <div class="screen mobile"><div class="screen-label">STAFF · 380px preview</div><header class="app-header"><div class="brand">CAMPUS MAILROOM</div><h3>Parcel pickup board</h3><div class="view-switch"><span class="active">Staff</span><span>Student</span></div></header>
+          <div class="staff-layout"><section class="panel"><h3>Log a parcel</h3><p class="muted">Required fields are marked *.</p><div class="field"><span class="field-label">Recipient name *</span><div class="input placeholder">e.g. Ayesha Khan</div></div><div class="field"><span class="field-label">Student ID *</span><div class="input placeholder">2024-001</div></div><div class="field"><span class="field-label">Courier *</span><div class="input placeholder">e.g. TCS</div></div><div class="field"><span class="field-label">Tracking number *</span><div class="input placeholder mono">e.g. TCS104826</div></div><div class="field"><span class="field-label">Note (optional)</span><div class="input textarea"></div></div><span class="btn primary full">Log parcel</span></section>
+            <section class="board"><h3>Parcel register</h3><div class="toolbar"><div class="field"><span class="field-label">Search name or student ID</span><div class="input placeholder">Search parcels</div></div><div class="field"><span class="field-label">Status</span><div class="input select">All statuses <span>⌄</span></div></div></div><div class="register"><article class="parcel"><div class="parcel-heading"><div><div class="parcel-name"><span class="mono">P-002</span>Hamza Ali</div><p class="recipient-id">Student ID · 2024-002</p></div><span class="badge notified">Notified</span></div><div class="details"><div><span class="detail-label">Courier / tracking</span>Leopards · <span class="mono">LP304812</span></div><div><span class="detail-label">Arrived</span><span class="mono">09 Nov 2026, 14:10</span></div></div><span class="btn">Verify pickup</span></article></div></section>
+          </div><section class="activity"><h3>Activity log</h3><div class="activity-row"><time class="mono">10 Nov 2026, 09:20</time><span>P-001 · Parcel logged</span></div></section>
+        </div>
+        <div class="screen mobile"><div class="screen-label">STUDENT · 380px preview</div><header class="app-header"><div class="brand">CAMPUS MAILROOM</div><h3>Parcel pickup board</h3><div class="view-switch"><span>Staff</span><span class="active">Student</span></div></header>
+          <div class="student-body"><h3>Find your parcel</h3><p class="muted">Look up your deliveries by name or student ID.</p><div class="field"><span class="field-label">Name or student ID</span><div class="search-line"><div class="input">2024-002</div><span class="btn primary">Find parcels</span></div></div><div class="result-heading"><p>1 parcel for <strong>2024-002</strong></p><div class="input select">All statuses <span>⌄</span></div></div><div class="register"><article class="parcel"><div class="parcel-heading"><div><div class="parcel-name"><span class="mono">P-002</span>Hamza Ali</div><p class="recipient-id">Student ID · 2024-002</p></div><span class="badge notified">Notified</span></div><div class="details"><div><span class="detail-label">Courier / tracking</span>Leopards · <span class="mono">LP304812</span></div><div><span class="detail-label">Arrived</span><span class="mono">09 Nov 2026, 14:10</span></div></div><div class="pickup"><p class="field-label">Your pickup code</p><p class="pickup-code">K7M4Q2</p><p>Show this code to staff at the mailroom desk.</p></div></article></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="review-section" id="components">
+      <div class="section-caption"><span class="section-number">04 / VISUAL DETAILS</span><h2>Palette, type and feedback</h2></div><p class="note">Flat surfaces, small corner radii and visible borders. Colour supports labels; it never replaces their meaning.</p>
+      <div class="swatches">
+        <div class="swatch"><div class="colour" style="--swatch:#021A00"></div>Primary <span class="mono">#021A00</span></div>
+        <div class="swatch"><div class="colour" style="--swatch:#FF7A14"></div>Accent <span class="mono">#FF7A14</span></div>
+        <div class="swatch"><div class="colour" style="--swatch:#F1EDE3"></div>Background <span class="mono">#F1EDE3</span></div>
+        <div class="swatch"><div class="colour" style="--swatch:#6FA05B"></div>Secondary <span class="mono">#6FA05B</span></div>
+        <div class="swatch"><div class="colour" style="--swatch:#E2D4B8"></div>Highlight <span class="mono">#E2D4B8</span></div>
+      </div>
+      <div class="spec-grid"><section class="panel"><h3>Typography &amp; controls</h3><p style="margin-top:16px;font-size:24px;font-weight:600">Parcel pickup board</p><p>IBM Plex Sans · Interface text</p><p class="mono" style="margin-top:12px">P-002 / LP304812 / 09 Nov 2026, 14:10</p><p class="muted">IBM Plex Mono · IDs, tracking and timestamps</p><div class="sample-line"><span class="btn primary">Confirm pickup</span><span class="btn">Cancel</span><span class="btn" style="outline:2px solid var(--primary);outline-offset:3px">Focus sample</span></div><div class="sample-line"><span class="badge">Arrived</span><span class="badge notified">Notified</span><span class="badge collected">Collected</span><span class="badge unclaimed">Unclaimed</span><span class="badge returned">Returned</span></div></section>
+        <section class="panel"><h3>Feedback states</h3><div class="feedback">Pickup confirmed for P-002.</div><div class="feedback error"><strong>Error:</strong> Incorrect code. Check the code and try again.</div><div class="empty"><strong>No parcels match these filters.</strong><p class="muted">Try a different name or status.</p><span class="btn" style="margin-top:12px">Clear filters</span></div></section>
+      </div>
+    </section>
+    <section class="review-section" id="implementation"><div class="section-caption"><span class="section-number">05 / AFTER APPROVAL</span><h2>Three implementation subphases</h2></div><p class="note">Review each subphase before starting the next. This file is a design artifact, separate from the assignment application.</p><div class="phases"><article class="phase"><span class="section-number">01</span><h3>HTML structure</h3><p>Semantic sections, labelled forms, both views and representative parcel content.</p><p class="muted" style="margin-top:12px">Check reading order, headings and native validation.</p></article><article class="phase"><span class="section-number">02</span><h3>CSS &amp; responsive layout</h3><p>Approved palette and fonts, component styles, Grid/Flexbox and two breakpoints.</p><p class="muted" style="margin-top:12px">Check screen sizes, zoom, text wrapping and focus.</p></article><article class="phase"><span class="section-number">03</span><h3>JavaScript &amp; testing</h3><p>Sample records, search, role views, pickup workflow, overdue checks and activity history.</p><p class="muted" style="margin-top:12px">Test workflows and edge cases; prepare submission evidence.</p></article></div></section>
+    <footer class="review-footer">Design approved · palette locked on 10 November 2026. The working application is now available in index.html; this file remains the static design reference. Supporting dark text tones preserve readability. Fonts: IBM Plex by IBM, loaded through Google Fonts for this preview (internet required); system fonts are used if unavailable. All names and parcel details are fictional. Use your browser’s Print → Save as PDF to export this review; enable background graphics to retain the colours.</footer>
+  </main>
+</body>
+</html>

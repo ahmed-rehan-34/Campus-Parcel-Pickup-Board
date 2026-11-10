@@ -1,6 +1,6 @@
 # Campus Parcel Pickup Board: design review
 
-Status: design approved and palette locked by the student on 10 November 2026. All three implementation subphases are built. New arrivals are added manually through the Staff logging form. Review `index.html` and verify the checklist in TESTING.md before submission. Use the locked palette below unless the student explicitly requests a change.
+Status: design approved, palette locked and manual verification confirmed by the student on 10 November 2026. All three implementation subphases are complete. New arrivals are added manually through the Staff logging form. TESTING.md records the completed checklist. The student will upload the source and handle deployment/submission. Use the locked palette below unless the student explicitly requests a change.
 
 Open [design-artifact.html](design-artifact.html) in a browser for the visual review: coloured desktop and mobile mockups, typography, components and feedback states. It is a static design artifact with no parcel functionality. This document holds the supporting workflow details.
 
@@ -275,7 +275,7 @@ Final review covers all assignment requirements and the walkthrough. Deployment/
 - Approved workflow rules in section 7, particularly ID format and late collection.
 - Three implementation subphases, with review between them.
 
-The student has approved the workflow, layout and final palette and requested all three implementation subphases. They are now built and browser-checked. Student review of the finished application and submission remain.
+The student approved the workflow, layout and final palette, and has confirmed verification of the completed application. All three implementation subphases are built and browser-checked. Source upload, deployment and submission are handled by the student.
 
 ## 10. HTML subphase review
 
@@ -299,6 +299,6 @@ This CSS pass preceded the JavaScript work below. Full screen-reader and additio
 
 Implemented behaviour includes Staff/Student switching, manual parcel logging, trimmed form validation, duplicate tracking detection, unique six-character codes, combined staff filters, student lookup, notification status, pickup checks, late collection, explicit return confirmation, timestamped activity and overdue checks. Student results hide internal notes/actions and reveal pickup codes only for Notified/Unclaimed parcels. Collected and Returned are terminal. Only the overdue check runs periodically; it does not create new parcels.
 
-Development browser checks covered invalid/duplicate inputs, literal text rendering, search/filter states, wrong/normalized/reused codes, overdue boundaries, return cancellation/confirmation, reset on refresh, focus preservation and responsive behaviour from 320px to 1280px. Enter and Tab were used to switch views, search and confirm pickup. The student will now verify the current behaviour using the unchecked manual checklist in TESTING.md.
+Development browser checks covered invalid/duplicate inputs, literal text rendering, search/filter states, wrong/normalized/reused codes, overdue boundaries, return cancellation/confirmation, reset on refresh, focus preservation and responsive behaviour from 320px to 1280px. Enter and Tab were used to switch views, search and confirm pickup. The student has confirmed the current behaviour using the completed checklist in TESTING.md.
 
-Generated screenshots have been removed. TESTING.md is an unchecked manual checklist for the student to verify. The student will capture any required screenshots before GitHub/hosting or the permitted demonstration submission.
+The README includes three current screenshots in `screenshots/`: desktop Staff (1280px), tablet Student (768px) and mobile Student (360px). They were captured from the running app and visually reviewed. TESTING.md records student verification. Source upload and deployment/submission remain the student's responsibility.

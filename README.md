@@ -4,7 +4,7 @@ A single-page campus mailroom app built with HTML, CSS and vanilla JavaScript. S
 
 **Assignment idea:** Campus Parcel Pickup Board. No additional rule or data variant applies.
 
-All three implementation subphases are built. Manual verification and submission remain.
+Implementation and student verification are complete. Source upload and deployment will be handled by the student.
 
 ## Run the app
 
@@ -37,6 +37,7 @@ Assignment-1/
 │   ├── data.js             # eight fictional sample parcels
 │   └── app.js              # rendering, forms, filters and workflow
 ├── fonts/                  # IBM Plex files, licences and source note
+├── screenshots/            # three README screenshots
 ├── DESIGN.md               # approved design and workflow rules
 ├── design-artifact.html    # static visual design reference
 ├── TESTING.md              # manual verification checklist
@@ -50,11 +51,11 @@ CSS uses Grid, Flexbox and breakpoints at 900px and 600px. IBM Plex Sans is used
 | Phase | Current position | Work remaining |
 |-------|------------------|----------------|
 | Planning | Scope approved | Staff/student workflows and browser-only Assignment 1 scope agreed |
-| Analysis | Rules approved | Validation, status transitions, eight-record sample set and expected interaction outcomes documented in DESIGN.md; verify during implementation |
+| Analysis | Rules implemented and verified | Validation, status transitions, eight-record sample set and expected interaction outcomes documented in DESIGN.md |
 | Design | Approved; palette locked | Use the final colours, typography, wireframes and component states |
-| Implementation | All three subphases built | Student review of the running app and code |
-| Testing | Browser workflow, responsive and keyboard checks passed | Repeat the documented walkthrough; broader browser/screen-reader review remains optional follow-up |
-| Deployment/submission | Not started | Review the walkthrough and existing screenshots/run instructions; choose hosting or the permitted demonstration route and submit source |
+| Implementation | All three subphases complete | None for the agreed scope |
+| Testing | Verified by the student | Manual checklist completed; development browser checks also passed |
+| Deployment/submission | Student-managed | Student will upload the source code and handle deployment/submission |
 
 Before starting each phase, present its plan and expected deliverables, then agree on the work together. Update this table only when there is evidence of completion. Testing will accompany implementation, followed by a final review.
 
@@ -75,16 +76,28 @@ Possible backend extensions, subject to the later assignment briefs:
 - Parcels and the audit trail persist in a database, and every state transition is **validated on the server** (the browser can't be trusted to enforce them).
 - A shared backend can provide asynchronous updates when other staff add or change parcels.
 
-## Manual verification
+## Verification
 
-Use the single checklist in [TESTING.md](TESTING.md) and tick each item after verifying it yourself. Refresh between tests when you need the original sample records.
+The student confirmed all items in [TESTING.md](TESTING.md) as verified on 10 November 2026. Refresh the page to restore the original sample records when repeating a test.
 
 For a quick pickup test, search Student ID `2024-002` to see code `K7M4Q2`. Switch to Staff, search for Hamza Ali and verify the pickup for `P-002`.
 
-Screenshots will be taken and added by the student before submission as needed. No generated screenshot files are included.
+## Screenshots
+
+### Desktop — Staff view
+
+![Desktop Staff view with parcel logging and register](screenshots/desktop.png)
+
+### Tablet — Student lookup
+
+![Tablet Student lookup showing a parcel and pickup code](screenshots/tablet.png)
+
+### Mobile — Student lookup
+
+![Mobile Student lookup with stacked parcel details](screenshots/mobile.png)
 
 ## Attribution and AI disclosure
 
-- AI assistance was used for design, documentation, HTML, CSS, JavaScript and browser checks. The student will review and verify the work and must be able to explain or modify it live.
+- AI assistance was used for design, documentation, HTML, CSS, JavaScript, browser checks and screenshot capture. The student confirmed manual verification and remains responsible for explaining or modifying the code live.
 - Fonts are [IBM Plex by IBM](https://github.com/IBM/plex), included under the SIL Open Font License 1.1. Sources and licences are in `fonts/`.
 - All sample records are fictional. No application libraries, credentials or private student data are included.

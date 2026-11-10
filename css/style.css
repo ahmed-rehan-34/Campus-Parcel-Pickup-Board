@@ -1,6 +1,6 @@
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("../assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  src: url("../fonts/IBMPlexSans-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("../assets/fonts/IBMPlexSans-Medium.woff2") format("woff2");
+  src: url("../fonts/IBMPlexSans-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "IBM Plex Sans";
-  src: url("../assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  src: url("../fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "IBM Plex Mono";
-  src: url("../assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  src: url("../fonts/IBMPlexMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "IBM Plex Mono";
-  src: url("../assets/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  src: url("../fonts/IBMPlexMono-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -164,10 +164,9 @@ a {
   outline-offset: -4px;
 }
 
-#structure-note {
+#demo-note {
   margin-bottom: 24px;
   padding: 12px 16px;
-  border-left: 3px solid var(--secondary);
   background: var(--highlight);
   font-size: 14px;
 }
@@ -305,9 +304,10 @@ button:disabled {
   flex: 0 1 170px;
 }
 
-#staff-result-count, #student-result-count, #demo-status {
+#staff-result-count, #student-result-count {
   color: var(--supporting-text);
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .register {
@@ -453,15 +453,9 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-#demo-button {
-  margin-top: 12px;
-}
-
 #student-view {
   max-width: 860px;
-  margin: 48px auto 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--secondary);
+  margin: 0 auto;
 }
 
 .student-lookup {
@@ -515,7 +509,17 @@ button:disabled {
   font-size: 14px;
 }
 
-/* Hidden panels will be opened by JavaScript in the next subphase. */
+.error, #parcel-form-message.error, #staff-message.error, #student-search-message.error {
+  padding: 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--highlight);
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--primary);
+}
+
+/* Keep inactive views hidden even when other rules set display. */
 [hidden] {
   display: none !important;
 }
@@ -581,7 +585,4 @@ button:disabled {
     padding: 12px;
   }
 
-  #student-view {
-    margin-top: 32px;
-  }
 }

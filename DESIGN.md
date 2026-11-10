@@ -1,6 +1,6 @@
 # Campus Parcel Pickup Board: design review
 
-Status: design approved and palette locked by the student on 10 November 2026. Workflow rules, layouts, IBM Plex typography and the three implementation subphases are approved. Use the final palette below unless the student explicitly requests a change. HTML and responsive CSS are built and checked; the styled interface is ready for review. Application JavaScript has not started.
+Status: design approved and palette locked by the student on 10 November 2026. All three implementation subphases are built. New arrivals are added manually through the Staff logging form. Review `index.html` and verify the checklist in TESTING.md before submission. Use the locked palette below unless the student explicitly requests a change.
 
 Open [design-artifact.html](design-artifact.html) in a browser for the visual review: coloured desktop and mobile mockups, typography, components and feedback states. It is a static design artifact with no parcel functionality. This document holds the supporting workflow details.
 
@@ -186,7 +186,7 @@ These are colour calculations, not a completed browser accessibility test. Keep 
 
 Body line height is approximately 1.5. Use a spacing scale of 4, 8, 12, 16, 24 and 32px. Controls have at least 44px height. Use 4px corner radii, 1px borders and no shadows. Buttons keep their size during hover/focus; no animations are needed.
 
-The application now includes local IBM Plex Sans 400/500/600 and IBM Plex Mono 400/500 WOFF2 files from [IBM's official repository](https://github.com/IBM/plex). Source information and unmodified SIL Open Font License files are in `assets/fonts/`. The stylesheet uses system sans-serif and monospace fallbacks and `font-display: swap`, so text remains usable while fonts load. The separate design artifact still uses Google Fonts.
+The application now includes local IBM Plex Sans 400/500/600 and IBM Plex Mono 400/500 WOFF2 files from [IBM's official repository](https://github.com/IBM/plex). Source information and unmodified SIL Open Font License files are in `fonts/`. The stylesheet uses system sans-serif and monospace fallbacks and `font-display: swap`, so text remains usable while fonts load. The separate design artifact still uses Google Fonts.
 
 ### Components
 
@@ -235,7 +235,7 @@ These decisions close the open questions from analysis and have been approved by
 | Late collection | Allow a correct code to collect an Unclaimed parcel until staff mark it Returned |
 | Pickup before notification | Require Notified or Unclaimed; an Arrived parcel must first be marked notified |
 | Terminal states | Collected and Returned cannot be changed again |
-| Simulated arrivals | Off initially; staff can Start demo arrivals / Stop demo arrivals. Add one fictional record every 30 seconds from a small finite list, then stop automatically |
+| New arrivals | Staff add parcels manually through the logging form; no automatic arrival generator |
 | Initial records | Eight fictional parcels: two Arrived, two Notified, two Unclaimed, one Collected and one Returned; use dates relative to demo startup |
 | Persistence | In-memory only; refresh restores the sample data |
 
@@ -251,7 +251,7 @@ Arrived ---- mark notified ----> Notified ---- correct code ----> Collected
                                       Collected Returned
 ```
 
-A status change adds exactly one corresponding audit event. Failed non-empty code checks add a failure event without changing status. Overdue checks do not repeat the Unclaimed event for a parcel already flagged. New simulated records never steal focus or clear a form.
+A status change adds exactly one corresponding audit event. Failed non-empty code checks add a failure event without changing status. Overdue checks do not repeat the Unclaimed event for a parcel already flagged and preserve active pickup-code entries.
 
 ## 8. Approved implementation sequence
 
@@ -261,7 +261,7 @@ Each subphase starts with a short plan, includes relevant checks, and ends with 
 |----------|------|------------------------------|
 | 1. HTML structure | Create `index.html`, semantic sections, labelled forms, both view structures and representative parcel markup | Review reading order, headings, native form validation and keyboard navigation; an unstyled structural page |
 | 2. CSS and responsive design | Add approved fonts/attribution, palette, component styles, Grid/Flexbox and two breakpoints | Review desktop/tablet/mobile, text zoom, wrapping, focus visibility and contrast; a styled static interface |
-| 3. JavaScript and workflow testing | Add eight seed records, view switching, rendering, validation, search/filter, status actions, code verification, overdue checks, activity log and controlled simulated arrivals | Exercise complete workflows, invalid inputs, terminal states, no results and refresh reset; capture screenshots and update setup/disclosure |
+| 3. JavaScript and workflow testing | Add eight seed records, manual parcel logging, view switching, rendering, validation, search/filter, status actions, code verification, overdue checks and activity log | Exercise complete workflows, invalid inputs, terminal states, no results and refresh reset; student verifies the checklist and captures screenshots |
 
 Use plain scripts, named functions, arrays, objects, loops, conditionals and DOM events. Insert user-entered text as text content. No framework, package build or general-purpose component architecture is needed.
 
@@ -275,20 +275,30 @@ Final review covers all assignment requirements and the walkthrough. Deployment/
 - Approved workflow rules in section 7, particularly ID format and late collection.
 - Three implementation subphases, with review between them.
 
-The student has approved the workflow, layout and final palette. Start implementation with the HTML structure plan and review that work before CSS. Review the styled static interface before adding JavaScript. Application functionality must be tested before implementation is marked complete.
+The student has approved the workflow, layout and final palette and requested all three implementation subphases. They are now built and browser-checked. Student review of the finished application and submission remain.
 
 ## 10. HTML subphase review
 
-Subphase 1 added the semantic page structure, logging/lookup forms, five representative staff records covering all statuses, a sample activity list and hidden pickup/return/result markup. Both view sections remain visible for review; JavaScript will later enforce the initial Staff view and switching behaviour. Dynamic action buttons remain disabled. In subphase 2 the HTML was linked to the external stylesheet; it still has no inline CSS or application scripts.
+Subphase 1 added the semantic structure, forms, five representative staff rows and a sample activity list. Both views were visible and dynamic action buttons were disabled for that structural review. Subphase 2 linked the external stylesheet. Subphase 3 replaced the fixed rows with DOM templates rendered from the eight-record dataset, connected external scripts and enabled the actions. Staff is now the initial view.
 
-All 79 browser checks passed in headless Chrome on 10 November 2026, covering labels/references, unique IDs, heading/list structure, timestamps, native form validation and field focus. Student ID and tracking patterns reject malformed values; pickup fields accept six letters/digits in either case. Valid submissions currently use normal browser navigation without saving data. Trimming, duplicate checks, code comparison and application state remain part of subphase 3.
+All 79 HTML browser checks passed in headless Chrome on 10 November 2026. That pass covered labels/references, unique IDs, heading/list structure, timestamps, native validation and field focus. Valid forms still used normal navigation at that stage; subphase 3 now intercepts submissions to trim, validate and update in-memory records.
 
-The five fixed-date sample rows demonstrate markup only; the approved eight-record dataset with relative dates will replace them in subphase 3.
+The original five fixed-date rows were markup examples. The running app uses eight fictional records with relative dates in `js/data.js`.
 
 ## 11. CSS and responsiveness review
 
 `css/style.css` applies the locked palette, local IBM Plex fonts, 300px desktop form column, register rows, status labels, controls and inline panels. Grid switches to one column at 900px; filters, parcel details and lookup controls stack at 600px. Text and tracking numbers wrap within their containers. Hidden markup stays hidden, controls have a 44px minimum height, and visible keyboard outlines/skip navigation are included. Disabled action buttons retain the orange fill and use dashed borders during this static review.
 
-All 48 CSS/browser checks passed in headless Chrome on 10 November 2026. Tested widths were 320, 360, 600, 601, 768, 900, 901 and 1280px, including long tracking text, revealed inline panels and 200% text size at 360px. Local font loading, hidden states, native validation and Tab navigation to the skip link/first field also passed. The review captures in `assets/screenshots/css-*.png` show the current static interface, not completed parcel workflows. Desktop, mobile and student-result captures were visually inspected.
+All 48 CSS/browser checks passed in headless Chrome on 10 November 2026. Tested widths were 320, 360, 600, 601, 768, 900, 901 and 1280px, including long tracking text, revealed inline panels and 200% text size at 360px. Local font loading, hidden states, native validation and Tab navigation to the skip link/first field also passed. Generated review captures were inspected during development and have since been removed; the student will take any submission screenshots.
 
-Next: student review of the styled interface, then subphase 3 (JavaScript and workflow testing). Screen-reader behaviour, full workflow keyboard checks and final submission screenshots remain part of the final review.
+This CSS pass preceded the JavaScript work below. Full screen-reader and additional-browser reviews were not performed.
+
+## 12. JavaScript and workflow review
+
+`js/data.js` contains the eight fictional seed records. `js/app.js` uses named functions, arrays, objects, loops, conditionals and DOM events. It renders parcel rows from an HTML template, inserts user-entered text using `textContent`, and keeps the logging/search controls in place while results update. No framework, API, database or persistent browser storage was added.
+
+Implemented behaviour includes Staff/Student switching, manual parcel logging, trimmed form validation, duplicate tracking detection, unique six-character codes, combined staff filters, student lookup, notification status, pickup checks, late collection, explicit return confirmation, timestamped activity and overdue checks. Student results hide internal notes/actions and reveal pickup codes only for Notified/Unclaimed parcels. Collected and Returned are terminal. Only the overdue check runs periodically; it does not create new parcels.
+
+Development browser checks covered invalid/duplicate inputs, literal text rendering, search/filter states, wrong/normalized/reused codes, overdue boundaries, return cancellation/confirmation, reset on refresh, focus preservation and responsive behaviour from 320px to 1280px. Enter and Tab were used to switch views, search and confirm pickup. The student will now verify the current behaviour using the unchecked manual checklist in TESTING.md.
+
+Generated screenshots have been removed. TESTING.md is an unchecked manual checklist for the student to verify. The student will capture any required screenshots before GitHub/hosting or the permitted demonstration submission.

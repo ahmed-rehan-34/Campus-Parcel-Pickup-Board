@@ -1,6 +1,8 @@
 # Manual testing checklist
 
-All items were confirmed as verified by the student on 10 November 2026. Refresh the page whenever you need the original sample records.
+All items were confirmed as completed on 10 November 2026. Refresh the page whenever you need the original sample records.
+
+**Application:** [Live site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/). The same checks can be repeated on the deployed app; the offline check uses the local files.
 
 - [x] Open `index.html` without a server or internet connection; styling and IBM Plex fonts load.
 - [x] Staff opens first with eight parcels covering all statuses. Switching views shows only the selected view and updates its active button.

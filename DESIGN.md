@@ -47,7 +47,7 @@ Detailed screen mockups, including mobile layouts and component states, are avai
 | Secondary | `#6FA05B` | Section rules and decorative borders |
 | Highlight | `#E2D4B8` | Pickup-code area, notices and notification labels |
 
-IBM Plex Sans provides the interface typography. IBM Plex Mono distinguishes parcel IDs, tracking numbers, timestamps and pickup codes. Body text is 16px, section headings 20px and the application title 24px. Supporting text uses a darker green-grey (`#515A55`); orange buttons use black text for contrast.
+Barlow provides the interface typography. DM Mono distinguishes parcel IDs, tracking numbers, timestamps and pickup codes. Body text is 16px, section headings 20px and the application title 24px. Supporting text uses a darker green-grey (`#515A55`); orange buttons use black text for contrast.
 
 Fonts are bundled locally with system fallbacks. Primary actions use a stronger border and font weight than secondary actions. Orange buttons use black labels because light text has insufficient contrast. The secondary green is reserved for decorative borders and section rules; input boundaries use the darker supporting tone.
 

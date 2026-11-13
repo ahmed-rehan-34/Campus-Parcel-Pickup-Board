@@ -38,7 +38,7 @@ Assignment-1/
 ├── js/
 │   ├── data.js             # eight fictional sample parcels
 │   └── app.js              # rendering, forms, filters and workflow
-├── fonts/                  # IBM Plex files, licences and source note
+├── fonts/                  # Barlow and DM Mono font files, licences and source note
 ├── screenshots/            # README screenshots and design wireframes
 ├── DESIGN.md               # approved design and workflow rules
 ├── design-artifact.html    # static visual design reference
@@ -46,18 +46,18 @@ Assignment-1/
 └── README.md
 ```
 
-CSS uses Grid, Flexbox and breakpoints at 900px and 600px. IBM Plex Sans is used for the interface; IBM Plex Mono is used for IDs, tracking numbers and timestamps. The locked palette and wireframes are documented in [DESIGN.md](DESIGN.md).
+CSS uses Grid, Flexbox and breakpoints at 900px and 600px. Barlow is used for the interface; DM Mono is used for IDs, tracking numbers and timestamps. The locked palette and wireframes are documented in [DESIGN.md](DESIGN.md).
 
 ## Design note (WDLC)
 
-| Phase | Current position | Work remaining |
-|-------|------------------|----------------|
-| Planning | Scope approved | Staff/student workflows and browser-only Assignment 1 scope agreed |
-| Analysis | Rules implemented and verified | Validation, status transitions, eight-record sample set and expected interaction outcomes documented in DESIGN.md |
-| Design | Approved; palette locked | Use the final colours, typography, wireframes and component states |
-| Implementation | All three subphases complete | None for the agreed scope |
-| Testing | Verified | Manual checklist completed; development browser checks also passed |
-| Deployment/submission | Deployed on GitHub Pages | Live app linked above; coursework submission is handled separately |
+| Phase | Status | Outcome |
+|-------|--------|---------|
+| Planning | Complete | Staff/student workflows and browser-only Assignment 1 scope defined |
+| Analysis | Complete | Validation, status transitions, sample records and expected interactions specified in DESIGN.md |
+| Design | Complete | Colours, typography, responsive layouts, wireframes and component states established |
+| Implementation | Complete | HTML structure, responsive CSS and JavaScript workflows implemented |
+| Testing | Complete | Manual checklist verified; development browser checks passed |
+| Deployment | Complete | Application published on GitHub Pages; live link provided above |
 
 
 ## Client vs server
@@ -96,5 +96,5 @@ For a quick pickup test, search Student ID `2024-002` to see code `K7M4Q2`. Swit
 ## Attribution and AI disclosure
 
 - AI assistance was used for getting help in design, writing documentation, and verifying the workflows.
-- Fonts are [IBM Plex by IBM](https://github.com/IBM/plex), included under the SIL Open Font License 1.1. Sources and licences are in `fonts/`.
+- Fonts are [Barlow by Jeremy Tribby](https://github.com/jpt/barlow) and [DM Mono by Colophon Foundry](https://github.com/googlefonts/dm-mono), included under the SIL Open Font License 1.1. Sources and licences are in `fonts/`.
 - All sample records are fictional. No application libraries, credentials or private student data are included.

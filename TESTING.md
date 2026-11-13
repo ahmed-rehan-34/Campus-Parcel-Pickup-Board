@@ -4,7 +4,7 @@ All items were confirmed as completed on 10 November 2026. Refresh the page when
 
 **Application:** [Live site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/). The same checks can be repeated on the deployed app; the offline check uses the local files.
 
-- [x] Open `index.html` without a server or internet connection; styling and IBM Plex fonts load.
+- [x] Open `index.html` without a server or internet connection; styling and Barlow / DM Mono fonts load.
 - [x] Staff opens first with eight parcels covering all statuses. Switching views shows only the selected view and updates its active button.
 - [x] Empty or whitespace-only recipient/courier fields are rejected without adding a parcel.
 - [x] Invalid student IDs such as `2024-01` and tracking numbers outside the 3–40 letter/digit/hyphen format are rejected.

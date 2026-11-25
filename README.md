@@ -96,5 +96,4 @@ For a quick pickup test, search Student ID `2024-002` to see code `K7M4Q2`. Swit
 ## Attribution and AI disclosure
 
 - AI assistance was used for getting help in design, writing documentation, and verifying the workflows.
-- Fonts are [Barlow by Jeremy Tribby](https://github.com/jpt/barlow) and [DM Mono by Colophon Foundry](https://github.com/googlefonts/dm-mono), included under the SIL Open Font License 1.1. Sources and licences are in `fonts/`.
 - All sample records are fictional. No application libraries, credentials or private student data are included.

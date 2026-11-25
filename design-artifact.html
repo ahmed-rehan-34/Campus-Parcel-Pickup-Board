@@ -6,18 +6,18 @@
   <title>Campus Mailroom — Design review</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
     :root { --primary:#021A00; --secondary:#6FA05B; --highlight:#E2D4B8; --accent:#FF7A14; --page:#F1EDE3; --surface:#F1EDE3; --text:#021A00; --muted:#515A55; --border:#6FA05B; --on-accent:#000000; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--page); color:var(--text); font:16px/1.5 "IBM Plex Sans",Arial,sans-serif; }
+    body { margin:0; background:var(--page); color:var(--text); font:16px/1.5 "Barlow",Arial,sans-serif; }
     h1,h2,h3,p { margin:0; }
     h1 { font-size:30px; font-weight:600; line-height:1.25; }
     h2 { font-size:24px; font-weight:600; }
     h3 { font-size:20px; font-weight:600; }
     a { color:var(--primary); text-underline-offset:4px; }
     a:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
-    .mono { font-family:"IBM Plex Mono",Consolas,monospace; font-size:14px; overflow-wrap:anywhere; }
+    .mono { font-family:"DM Mono",Consolas,monospace; font-size:14px; overflow-wrap:anywhere; }
     .muted { color:var(--muted); font-size:14px; }
     .review-header { padding:32px max(24px,calc((100% - 1200px)/2)); border-bottom:1px solid var(--border); background:rgba(226,212,184,.35); }
     .eyebrow { font-size:12px; font-weight:600; letter-spacing:.12em; color:var(--primary); text-transform:uppercase; margin-bottom:8px; }
@@ -26,10 +26,10 @@
     main { max-width:1264px; margin:auto; padding:0 32px 64px; }
     .review-section { margin-top:48px; scroll-margin-top:24px; }
     .section-caption { display:flex; align-items:baseline; gap:16px; margin-bottom:8px; }
-    .section-number { color:var(--primary); font-family:"IBM Plex Mono",monospace; font-size:14px; }
+    .section-number { color:var(--primary); font-family:"DM Mono",monospace; font-size:14px; }
     .note { color:var(--muted); margin-bottom:20px; max-width:850px; }
     .screen { border:1px solid var(--border); background:var(--page); }
-    .screen-label { padding:8px 20px; border-bottom:1px solid var(--border); font:12px "IBM Plex Mono",monospace; color:var(--primary); background:rgba(255,122,20,.07); }
+    .screen-label { padding:8px 20px; border-bottom:1px solid var(--border); font:12px "DM Mono",monospace; color:var(--primary); background:rgba(255,122,20,.07); }
     .app-header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px; background:var(--primary); color:var(--surface); border-top:4px solid var(--primary); border-bottom:3px solid var(--accent); }
     .app-header h3 { font-size:24px; }
     .brand { color:var(--highlight); font-size:12px; letter-spacing:.1em; font-weight:600; margin-bottom:4px; }
@@ -86,7 +86,7 @@
     .search-line .input { flex:1; }
     .result-heading { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-top:32px; }
     .pickup { background:var(--highlight); border-left:4px solid var(--accent); padding:16px; margin-top:16px; }
-    .pickup-code { font:500 24px/1.4 "IBM Plex Mono",monospace; letter-spacing:.08em; margin:4px 0; }
+    .pickup-code { font:500 24px/1.4 "DM Mono",monospace; letter-spacing:.08em; margin:4px 0; }
     .mobile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,380px)); justify-content:center; gap:32px; align-items:start; }
     .mobile .app-header { display:block; padding:20px 16px; }
     .mobile .app-header h3 { font-size:22px; }
@@ -202,12 +202,12 @@
         <div class="swatch"><div class="colour" style="--swatch:#6FA05B"></div>Secondary <span class="mono">#6FA05B</span></div>
         <div class="swatch"><div class="colour" style="--swatch:#E2D4B8"></div>Highlight <span class="mono">#E2D4B8</span></div>
       </div>
-      <div class="spec-grid"><section class="panel"><h3>Typography &amp; controls</h3><p style="margin-top:16px;font-size:24px;font-weight:600">Parcel pickup board</p><p>IBM Plex Sans · Interface text</p><p class="mono" style="margin-top:12px">P-002 / LP304812 / 09 Nov 2026, 14:10</p><p class="muted">IBM Plex Mono · IDs, tracking and timestamps</p><div class="sample-line"><span class="btn primary">Confirm pickup</span><span class="btn">Cancel</span><span class="btn" style="outline:2px solid var(--primary);outline-offset:3px">Focus sample</span></div><div class="sample-line"><span class="badge">Arrived</span><span class="badge notified">Notified</span><span class="badge collected">Collected</span><span class="badge unclaimed">Unclaimed</span><span class="badge returned">Returned</span></div></section>
+      <div class="spec-grid"><section class="panel"><h3>Typography &amp; controls</h3><p style="margin-top:16px;font-size:24px;font-weight:600">Parcel pickup board</p><p>Barlow · Interface text</p><p class="mono" style="margin-top:12px">P-002 / LP304812 / 09 Nov 2026, 14:10</p><p class="muted">DM Mono · IDs, tracking and timestamps</p><div class="sample-line"><span class="btn primary">Confirm pickup</span><span class="btn">Cancel</span><span class="btn" style="outline:2px solid var(--primary);outline-offset:3px">Focus sample</span></div><div class="sample-line"><span class="badge">Arrived</span><span class="badge notified">Notified</span><span class="badge collected">Collected</span><span class="badge unclaimed">Unclaimed</span><span class="badge returned">Returned</span></div></section>
         <section class="panel"><h3>Feedback states</h3><div class="feedback">Pickup confirmed for P-002.</div><div class="feedback error"><strong>Error:</strong> Incorrect code. Check the code and try again.</div><div class="empty"><strong>No parcels match these filters.</strong><p class="muted">Try a different name or status.</p><span class="btn" style="margin-top:12px">Clear filters</span></div></section>
       </div>
     </section>
     <section class="review-section" id="implementation"><div class="section-caption"><span class="section-number">05 / AFTER APPROVAL</span><h2>Three implementation subphases</h2></div><p class="note">Review each subphase before starting the next. This file is a design artifact, separate from the assignment application.</p><div class="phases"><article class="phase"><span class="section-number">01</span><h3>HTML structure</h3><p>Semantic sections, labelled forms, both views and representative parcel content.</p><p class="muted" style="margin-top:12px">Check reading order, headings and native validation.</p></article><article class="phase"><span class="section-number">02</span><h3>CSS &amp; responsive layout</h3><p>Approved palette and fonts, component styles, Grid/Flexbox and two breakpoints.</p><p class="muted" style="margin-top:12px">Check screen sizes, zoom, text wrapping and focus.</p></article><article class="phase"><span class="section-number">03</span><h3>JavaScript &amp; testing</h3><p>Sample records, search, role views, pickup workflow, overdue checks and activity history.</p><p class="muted" style="margin-top:12px">Test workflows and edge cases; prepare submission evidence.</p></article></div></section>
-    <footer class="review-footer">Design approved · palette locked on 10 November 2026. The working application is now available in index.html; this file remains the static design reference. Supporting dark text tones preserve readability. Fonts: IBM Plex by IBM, loaded through Google Fonts for this preview (internet required); system fonts are used if unavailable. All names and parcel details are fictional. Use your browser’s Print → Save as PDF to export this review; enable background graphics to retain the colours.</footer>
+    <footer class="review-footer">Design approved · palette locked on 10 November 2026. The working application is now available in index.html; this file remains the static design reference. Supporting dark text tones preserve readability. Fonts: Barlow by Jeremy Tribby and DM Mono by Colophon Foundry, loaded through Google Fonts for this preview (internet required); system fonts are used if unavailable. All names and parcel details are fictional. Use your browser’s Print → Save as PDF to export this review; enable background graphics to retain the colours.</footer>
   </main>
 </body>
 </html>

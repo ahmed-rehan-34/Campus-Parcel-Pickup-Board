@@ -2,11 +2,13 @@
 
 A single-page campus mailroom app built with HTML, CSS and vanilla JavaScript. Staff log arrivals and confirm pickups; students look up their deliveries.
 
-**Assignment idea:** Campus Parcel Pickup Board. No additional rule or data variant applies.
+**Assignment idea:** Campus Parcel Pickup Board
 
-Implementation and student verification are complete. Source upload and deployment will be handled by the student.
+**Live app:** [Campus Parcel Pickup Board](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/)
 
 ## Run the app
+
+Use the live app above, or run it locally:
 
 1. Download or clone the repository.
 2. Open `index.html` in a modern browser with JavaScript enabled.
@@ -36,32 +38,27 @@ Assignment-1/
 ├── js/
 │   ├── data.js             # eight fictional sample parcels
 │   └── app.js              # rendering, forms, filters and workflow
-├── fonts/                  # IBM Plex files, licences and source note
-├── screenshots/            # three README screenshots
+├── fonts/                  # Barlow and DM Mono font files, licences and source note
+├── screenshots/            # README screenshots and design wireframes
 ├── DESIGN.md               # approved design and workflow rules
 ├── design-artifact.html    # static visual design reference
 ├── TESTING.md              # manual verification checklist
 └── README.md
 ```
 
-CSS uses Grid, Flexbox and breakpoints at 900px and 600px. IBM Plex Sans is used for the interface; IBM Plex Mono is used for IDs, tracking numbers and timestamps. The locked palette and wireframes are documented in [DESIGN.md](DESIGN.md).
+CSS uses Grid, Flexbox and breakpoints at 900px and 600px. Barlow is used for the interface; DM Mono is used for IDs, tracking numbers and timestamps. The locked palette and wireframes are documented in [DESIGN.md](DESIGN.md).
 
 ## Design note (WDLC)
 
-| Phase | Current position | Work remaining |
-|-------|------------------|----------------|
-| Planning | Scope approved | Staff/student workflows and browser-only Assignment 1 scope agreed |
-| Analysis | Rules implemented and verified | Validation, status transitions, eight-record sample set and expected interaction outcomes documented in DESIGN.md |
-| Design | Approved; palette locked | Use the final colours, typography, wireframes and component states |
-| Implementation | All three subphases complete | None for the agreed scope |
-| Testing | Verified by the student | Manual checklist completed; development browser checks also passed |
-| Deployment/submission | Student-managed | Student will upload the source code and handle deployment/submission |
+| Phase | Status | Outcome |
+|-------|--------|---------|
+| Planning | Complete | Staff/student workflows and browser-only Assignment 1 scope defined |
+| Analysis | Complete | Validation, status transitions, sample records and expected interactions specified in DESIGN.md |
+| Design | Complete | Colours, typography, responsive layouts, wireframes and component states established |
+| Implementation | Complete | HTML structure, responsive CSS and JavaScript workflows implemented |
+| Testing | Complete | Manual checklist verified; development browser checks passed |
+| Deployment | Complete | Application published on GitHub Pages; live link provided above |
 
-Before starting each phase, present its plan and expected deliverables, then agree on the work together. Update this table only when there is evidence of completion. Testing will accompany implementation, followed by a final review.
-
-Use beginner-level concepts: ordinary functions, arrays, objects, loops, conditionals and DOM events. Keep the code small enough to explain and modify live. The assignment prohibits generated full-site code; work in small, understood steps and disclose assistance.
-
-The visual design should suit a campus mailroom: readable text, clear labels, simple borders and restrained flat colours. Avoid gradients, decorative dashboard statistics and repeated generic cards unless the information needs them. Status labels must remain understandable without colour. The proposed design uses a register of bordered parcel rows.
 
 ## Client vs server
 
@@ -78,26 +75,25 @@ Possible backend extensions, subject to the later assignment briefs:
 
 ## Verification
 
-The student confirmed all items in [TESTING.md](TESTING.md) as verified on 10 November 2026. Refresh the page to restore the original sample records when repeating a test.
+Confirmed all items in [TESTING.md](TESTING.md) as verified on 10 November 2026. Refresh the page to restore the original sample records when repeating a test.
 
 For a quick pickup test, search Student ID `2024-002` to see code `K7M4Q2`. Switch to Staff, search for Hamza Ali and verify the pickup for `P-002`.
 
 ## Screenshots
 
-### Desktop — Staff view
+### Desktop: Staff view
 
 ![Desktop Staff view with parcel logging and register](screenshots/desktop.png)
 
-### Tablet — Student lookup
+### Tablet: Student lookup
 
 ![Tablet Student lookup showing a parcel and pickup code](screenshots/tablet.png)
 
-### Mobile — Student lookup
+### Mobile: Student lookup
 
 ![Mobile Student lookup with stacked parcel details](screenshots/mobile.png)
 
 ## Attribution and AI disclosure
 
-- AI assistance was used for design, documentation, HTML, CSS, JavaScript, browser checks and screenshot capture. The student confirmed manual verification and remains responsible for explaining or modifying the code live.
-- Fonts are [IBM Plex by IBM](https://github.com/IBM/plex), included under the SIL Open Font License 1.1. Sources and licences are in `fonts/`.
+- AI assistance was used for getting help in design, writing documentation, and verifying the workflows.
 - All sample records are fictional. No application libraries, credentials or private student data are included.

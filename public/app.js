@@ -92,7 +92,7 @@ function createActionButton(label, action, parcelId) {
   const button = createElement("button", label, "button");
   button.type = "button";
   button.dataset.action = action;
-  if (action === "return" || action === "delete") {
+  if (action === "return" || action === "delete" || action === "edit" || action.startsWith("cancel-")) {
     button.classList.add("quiet");
   }
   button.setAttribute("aria-label", label + " for parcel " + parcelId);
@@ -233,7 +233,7 @@ function renderParcels() {
   empty.textContent = search.value.trim() || status.value !== 'all'
     ? 'No parcels match this search or status.'
     : isStudent ? 'You have no parcels yet.' : 'No parcels have been logged yet.';
-  document.getElementById(isStudent ? 'student-result-count' : 'staff-result-count').textContent = parcels.length + (parcels.length === 1 ? ' parcel' : ' parcels') + (isStudent ? ' in your deliveries.' : ' in the register.');
+  document.getElementById(isStudent ? 'student-result-count' : 'staff-result-count').textContent = parcels.length + (parcels.length === 1 ? ' parcel' : ' parcels');
 }
 
 async function loadParcels() {

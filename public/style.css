@@ -34,7 +34,6 @@
   --primary: #23432B;
   --accent: #FF7A14;
   --background: #F1EDE3;
-  --secondary: #7DAA6A;
   --highlight: #E2D4B8;
   --supporting-text: #515A55;
   --button-text: #000000;
@@ -136,6 +135,11 @@ a {
   padding-bottom: 20px;
 }
 
+main {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
 .brand {
   margin-bottom: 4px;
   color: var(--highlight);
@@ -145,27 +149,27 @@ a {
   text-transform: uppercase;
 }
 
-#demo-note {
-  margin-bottom: 28px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--supporting-text);
-  font-size: 14px;
-}
-
-#demo-note strong {
-  margin-right: 8px;
-  color: var(--primary);
-  font-weight: 600;
-}
-
 .section-intro {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .section-intro p {
   margin-top: 4px;
   color: var(--supporting-text);
+  font-size: 15px;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.section-heading [role="status"]:not(:empty) {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .staff-layout {
@@ -188,7 +192,12 @@ a {
 
 .panel > p, #lookup-help {
   margin-top: 4px;
+  color: var(--supporting-text);
   font-size: 14px;
+}
+
+.panel h3, .student-lookup h3 {
+  font-size: 18px;
 }
 
 fieldset {
@@ -237,7 +246,7 @@ textarea {
 
 small {
   color: var(--supporting-text);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .button {
@@ -293,7 +302,7 @@ button:disabled {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
-  margin: 16px 0 12px;
+  margin: 12px 0 0;
   padding: 16px 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
@@ -308,9 +317,14 @@ button:disabled {
   flex: 0 1 170px;
 }
 
+.toolbar .button {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
 #staff-result-count, #student-result-count {
   color: var(--supporting-text);
-  font-size: 14px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
@@ -324,7 +338,7 @@ button:disabled {
 }
 
 .parcel {
-  padding: 20px 24px;
+  padding: 20px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -400,6 +414,10 @@ button:disabled {
   grid-column: 1 / -1;
 }
 
+.detail-note dd {
+  color: var(--supporting-text);
+}
+
 .parcel-details dt {
   color: var(--supporting-text);
   font-size: 12px;
@@ -415,14 +433,25 @@ button:disabled {
 .parcel-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+.parcel-actions .button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.parcel-actions [data-action="delete"] {
+  margin-left: auto;
+  color: var(--supporting-text);
 }
 
 .parcel-actions:empty {
   display: none;
 }
 
-.pickup-form, .return-confirmation {
+.pickup-form, .return-confirmation, .delete-confirmation {
   margin-top: 16px;
   padding: 16px;
   border-top: 1px dashed var(--supporting-text);
@@ -437,7 +466,7 @@ button:disabled {
   max-width: 360px;
 }
 
-.pickup-form .button, .return-confirmation .button {
+.pickup-form .button, .return-confirmation .button, .delete-confirmation .button {
   margin: 8px 4px 0 0;
 }
 
@@ -642,7 +671,7 @@ input[aria-invalid="true"] {
     gap: 12px 16px;
   }
 
-  .parcel-actions, #student-search-form {
+  #student-search-form {
     flex-direction: column;
     align-items: stretch;
   }
@@ -651,7 +680,7 @@ input[aria-invalid="true"] {
     flex: auto;
   }
 
-  .pickup-form, .return-confirmation {
+  .pickup-form, .return-confirmation, .delete-confirmation {
     padding: 12px;
   }
 
@@ -686,24 +715,75 @@ input[aria-invalid="true"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
+  gap: 12px 16px;
 }
-.account-controls p { font-weight: 600; }
-.account-controls span { display: block; font-size: 13px; font-weight: 400; color: var(--highlight); }
-.account-controls .button { color: var(--background); border-color: var(--highlight); }
-.account-controls .button:hover { color: var(--primary); }
-.account-controls .button:focus-visible { outline-color: var(--accent); }
-.login-layout { max-width: 520px; margin-top: 40px; margin-bottom: 64px; }
-.login-layout .panel { padding: 28px; }
-.login-layout form { margin-top: 24px; }
-.login-layout .field { margin: 20px 0; }
-.login-layout .button { width: 100%; }
-#cancel-edit { width: 100%; margin-top: 8px; }
-.delete-confirmation { margin-top: 16px; padding: 16px; border-top: 1px dashed var(--supporting-text); background: var(--highlight); }
-.delete-confirmation .button { margin: 12px 8px 0 0; }
-[aria-busy="true"] { opacity: 0.65; }
+
+.account-controls p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.account-controls span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--highlight);
+}
+
+.account-controls .button {
+  padding: 8px 16px;
+  color: var(--background);
+  border-color: var(--highlight);
+}
+
+.account-controls .button:hover {
+  color: var(--primary);
+}
+
+.account-controls .button:focus-visible {
+  outline-color: var(--accent);
+}
+
+.login-layout {
+  max-width: 480px;
+  margin-top: 32px;
+  margin-bottom: 48px;
+}
+
+.login-layout .panel {
+  padding: 28px;
+}
+
+.login-layout h2 {
+  font-size: 24px;
+}
+
+.login-layout form {
+  margin-top: 24px;
+}
+
+.login-layout .field {
+  margin: 16px 0;
+}
+
+.login-layout .button {
+  width: 100%;
+}
+
+#cancel-edit {
+  margin-top: 8px;
+}
+
+[aria-busy="true"] {
+  opacity: 0.65;
+}
+
 @media (max-width: 600px) {
-  .board { padding-top: 16px; }
-  .login-layout { margin-top: 16px; }
-  .login-layout .panel { padding: 20px; }
+  .login-layout {
+    margin-top: 16px;
+  }
+
+  .login-layout .panel {
+    padding: 20px;
+  }
 }

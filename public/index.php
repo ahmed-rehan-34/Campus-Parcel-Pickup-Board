@@ -44,7 +44,7 @@ $isStudent = $user['role'] === 'student';
 
   <main id="main-content">
     <noscript>This board needs JavaScript to display parcels and process pickups. Enable JavaScript and reload the page.</noscript>
-    <p id="demo-note"><strong>Campus parcel register</strong> Records are saved. Demo recipients are fictional.</p><p id="session-expired" class="error" role="alert" hidden>Your session has ended. <a href="login.php">Sign in again</a>.</p>
+    <p id="session-expired" class="error" role="alert" hidden>Your session has ended. <a href="login.php">Sign in again</a>.</p>
 
     <section id="staff-view" aria-labelledby="staff-heading" <?= $isStudent ? 'hidden' : '' ?>>
       <div class="staff-layout">
@@ -74,7 +74,7 @@ $isStudent = $user['role'] === 'student';
                 <p class="field">
                   <label for="student-id">Student ID *</label>
                   <input type="text" id="student-id" name="studentId" list="student-ids" pattern="[0-9]{4}-[0-9]{3}" aria-describedby="student-id-help" required>
-                  <small id="student-id-help">Choose a listed student ID, for example 2024-001.</small>
+                  <small id="student-id-help">Use a listed ID, e.g. 2024-001.</small>
                 </p>
 
                 <p class="field">
@@ -95,7 +95,8 @@ $isStudent = $user['role'] === 'student';
                 </p>
               </fieldset>
 
-              <button type="submit" id="parcel-submit" class="button primary">Log parcel</button><button type="button" id="cancel-edit" class="button" hidden>Cancel editing</button>
+              <button type="submit" id="parcel-submit" class="button primary">Log parcel</button>
+              <button type="button" id="cancel-edit" class="button quiet" hidden>Cancel editing</button>
               <p id="parcel-form-message" role="status"></p>
             </form>
           </section>
@@ -103,7 +104,10 @@ $isStudent = $user['role'] === 'student';
         </div>
 
         <section class="board" aria-labelledby="register-heading">
-          <h3 id="register-heading" tabindex="-1">Parcel register</h3>
+          <div class="section-heading">
+            <h3 id="register-heading" tabindex="-1">Parcel register</h3>
+            <p id="staff-result-count" role="status"></p>
+          </div>
 
           <div class="toolbar">
             <p class="field">
@@ -123,10 +127,10 @@ $isStudent = $user['role'] === 'student';
               </select>
             </p>
 
-            <button type="button" id="clear-filters-button" class="button quiet">Clear filters</button><button type="button" id="refresh-parcels-button" class="button">Refresh</button>
+            <button type="button" id="clear-filters-button" class="button quiet">Clear filters</button>
+            <button type="button" id="refresh-parcels-button" class="button">Refresh</button>
           </div>
 
-          <p id="staff-result-count" role="status"></p>
           <p id="staff-message" role="status"></p>
 
           <div id="staff-empty-state" hidden>
@@ -138,7 +142,8 @@ $isStudent = $user['role'] === 'student';
       </div>
 
       <section class="activity" aria-labelledby="activity-heading">
-        <h3 id="activity-heading">Recent activity</h3><p id="activity-message" role="status"></p>
+        <h3 id="activity-heading">Recent activity</h3>
+        <p id="activity-message" role="status"></p>
         <ul id="activity-list"></ul>
       </section>
     </section>
@@ -163,7 +168,10 @@ $isStudent = $user['role'] === 'student';
       </section>
 
       <section id="student-results" aria-labelledby="student-results-heading" hidden>
-        <h3 id="student-results-heading">Your parcels</h3>
+        <div class="section-heading">
+          <h3 id="student-results-heading">Your parcels</h3>
+          <p id="student-result-count" role="status"></p>
+        </div>
         <p class="field">
           <label for="student-status">Status</label>
           <select id="student-status" name="studentStatus">
@@ -175,8 +183,8 @@ $isStudent = $user['role'] === 'student';
             <option value="returned">Returned</option>
           </select>
         </p>
-        <p id="student-result-count" role="status"></p>
-        <p id="student-empty-state" hidden>No parcels match this search.</p><button type="button" id="student-refresh" class="button" hidden>Try again</button>
+        <p id="student-empty-state" hidden>No parcels match this search.</p>
+        <button type="button" id="student-refresh" class="button" hidden>Try again</button>
 
         <ul id="student-parcel-list" class="register"></ul>
       </section>
@@ -204,14 +212,14 @@ $isStudent = $user['role'] === 'student';
           <small>Enter the six-letter/digit code shown by the student.</small>
         </p>
         <button type="submit" class="button primary">Confirm pickup</button>
-        <button type="button" class="button" data-action="cancel-pickup">Cancel</button>
+        <button type="button" class="button quiet" data-action="cancel-pickup">Cancel</button>
         <p class="pickup-message" role="status"></p>
       </fieldset>
     </form>
   </template>
 
   <footer class="app-footer">
-    <p>Campus Mailroom <span>Parcel pickup board</span></p>
+    <p>Campus Mailroom <span>Demonstration with fictional records</span></p>
   </footer>
 </body>
 </html>

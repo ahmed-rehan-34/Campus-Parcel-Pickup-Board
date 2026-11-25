@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // Router for PHP's local development server; expose only real public files.
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 if ($path === '/favicon.ico') {

@@ -40,17 +40,17 @@ A centred layout presents the lookup form, status filtering and matching results
 | Role | Colour | Use |
 |------|--------|-----|
 | Primary | `#23432B` | Header, headings, body text and focus indicators |
-| Accent | `#FF7A14` | Primary actions and attention details |
+| Accent | `#FF7A14` | Brand text, panel rules, primary actions, notification labels and footer divider |
 | Background | `#F1EDE3` | Page, form controls and parcel surfaces |
-| Highlight | `#E2D4B8` | Pickup-code area, notices and notification labels |
+| Highlight | `#E2D4B8` | Inline confirmations, notices and overdue labels |
 
 Source Sans 3 provides the interface typography. DM Mono distinguishes parcel IDs, tracking numbers, timestamps and pickup codes. Body text is 16px, section headings 20px, form headings 18px and the application title 24px. Supporting text uses a darker green-grey (`#515A55`); orange buttons use black text for contrast.
 
-Fonts are bundled locally with system fallbacks. Solid orange is reserved for form submissions and confirmation actions. Workflow actions use outlined buttons; editing, deletion, cancellation and clearing filters use a quieter underlined treatment. Delete sits at the edge of the action row. Input boundaries use the darker supporting tone; subtle rules and lightly tinted surfaces separate sections without adding shadows.
+Fonts are bundled locally with system fallbacks. Orange appears in the shared brand, form panel rules and footer divider, as well as solid submission buttons and notification labels. Notify and Verify pickup buttons use orange outlines and a light orange tint; the student collection slip uses the same tint. Editing, deletion, cancellation and clearing filters use a quieter underlined treatment. Delete sits at the edge of the action row. Text remains dark on light surfaces for contrast; thin rules separate sections without adding shadows.
 
 Spacing follows a 4, 8, 12, 16, 24 and 32px scale. Controls have a minimum height of 44px and a 4px corner radius. Flat fills, thin borders and consistent alignment establish hierarchy without gradients, shadows or decorative animation.
 
-Status labels always include text: Arrived uses an outline, Notified uses sand, Collected uses deep green with cream text, Unclaimed uses sand with an orange outline, and Returned uses a neutral surface with muted text. Labels use a 2px radius.
+Status labels always include text: Arrived uses an outline, Notified uses orange with black text, Collected uses deep green with cream text, Unclaimed uses sand with an orange outline, and Returned uses a neutral surface with muted text. Labels use a 2px radius.
 
 Parcel details are grouped into labelled columns: three on wide desktops, two in the standard layout and one on screens up to 380px. Notes can span columns. Student pickup details form a compact collection slip with a dashed divider between the code and instructions; these stack on mobile. Activity entries align their timestamp, parcel ID and description in columns, with descriptions wrapping onto a separate row on mobile.
 

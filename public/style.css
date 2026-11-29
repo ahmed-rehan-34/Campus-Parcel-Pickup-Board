@@ -142,7 +142,7 @@ main {
 
 .brand {
   margin-bottom: 4px;
-  color: var(--highlight);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -186,7 +186,7 @@ main {
 .panel {
   padding: 20px;
   border: 1px solid var(--rule);
-  border-top: 2px solid var(--primary);
+  border-top: 3px solid var(--accent);
   background: var(--surface);
 }
 
@@ -379,8 +379,9 @@ button:disabled {
 }
 
 .badge.notified {
-  border-color: var(--highlight);
-  background: var(--highlight);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-text);
 }
 
 .badge.collected {
@@ -440,6 +441,11 @@ button:disabled {
 .parcel-actions .button {
   padding: 8px 12px;
   font-size: 14px;
+}
+
+.parcel-actions > [data-action="notify"], .parcel-actions > [data-action="verify"] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
 }
 
 .parcel-actions [data-action="delete"] {
@@ -516,7 +522,7 @@ button:disabled {
 .student-lookup {
   padding: 24px;
   border: 1px solid var(--rule);
-  border-top: 2px solid var(--primary);
+  border-top: 3px solid var(--accent);
   background: var(--surface);
 }
 
@@ -553,7 +559,7 @@ button:disabled {
   margin-top: 16px;
   padding: 16px 20px;
   border-left: 3px solid var(--accent);
-  background: var(--highlight);
+  background: var(--accent-tint);
 }
 
 .pickup-code-details {
@@ -591,7 +597,7 @@ button:disabled {
 
 .app-footer {
   margin-top: 16px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--accent);
   color: var(--supporting-text);
   font-size: 14px;
 }

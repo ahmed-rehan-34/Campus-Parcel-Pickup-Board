@@ -11,7 +11,7 @@ Assignment 1 provided the responsive HTML, CSS and JavaScript interface with dum
 - Staff can create, read, edit and delete arrivals, record notification, verify pickup codes and return unclaimed parcels. Recent activity records these changes.
 - Students sign in to view their own deliveries and obtain collection codes. PHP checks access and validates every change.
 - Fetch and async/await update the register without a full-page reload, with loading, success, empty and error feedback.
-- The interface has aligned section headings, compact action buttons, clearer form hints and responsive layouts. The project keeps its green, cream and orange palette with locally bundled Source Sans 3 and DM Mono.
+- The interface has aligned section headings, compact action buttons, clearer form hints and responsive layouts. Orange brand text, panel borders, workflow controls and notification labels balance the green and cream surfaces. Typography uses locally bundled Source Sans 3 and DM Mono.
 
 The source is organised into `app/`, `database/` and `public/`, with screenshots and ignored local storage alongside them. Automated test scripts and temporary review files were removed after verification; the results and manual walkthrough remain in [TESTING.md](TESTING.md).
 
@@ -115,6 +115,17 @@ Assignment 1 is preserved on `Assignment-1/responsive-interactive-web-app`. Assi
 The existing [GitHub Pages site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/) remains the static Assignment 1 version. A [Vercel demo](https://parcelpickupcampus.vercel.app/) is also online. The local commands above run the PHP Assignment 2 application for development, testing and class demonstration.
 
 On 29 November 2026, the Vercel home page returned HTTP 200 and loaded the earlier static interface through `js/data.js` and `js/app.js`. Direct requests to `/login.php` and `/api/parcels.php` returned HTTP 403. The URL is available, but these checks do not establish a working deployment of the PHP Assignment 2 application. The functional test results describe the local PHP/SQLite version. Deployment-specific runtime, database and session configuration is not included in this checkout.
+
+Connecting GitHub alone does not configure the PHP backend. The source currently reads only one optional environment variable: `PARCEL_DATABASE`, which selects a local SQLite file path. It does not accept a hosted database URL or database credentials. No environment variables are required for the documented local setup.
+
+To host the complete application on Vercel, these changes are still needed:
+
+1. Deploy the Assignment 2 branch. The earlier static assets served by the live site match the version on `main`; this does not require merging the assignments.
+2. Configure a PHP 8.5 community runtime and routing so pages and JSON endpoints execute as PHP. See [Vercel runtime configuration](https://vercel.com/docs/functions/configuring-functions/runtime) and the [PHP runtime](https://github.com/vercel-community/php).
+3. Adapt PDO, the schema and the seed script to a hosted database, such as MySQL, and configure its credentials through environment variables. A SQLite file in a Vercel Function cannot provide durable storage, including under `/tmp`. See [Vercel filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support).
+4. Replace default file-based PHP sessions with shared storage so login and CSRF tokens survive requests across function instances. Initialise the hosted database once, then check sign-in, CRUD and persistence on the deployment. Environment-variable changes require a new deployment; see [Vercel environment variables](https://vercel.com/docs/environment-variables).
+
+A PHP 8.5 server with persistent disk storage can instead run the existing SQLite version with fewer code changes. Its document root must be `public/`, and its SQLite directory and PHP session directory must be writable and persistent.
 
 No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Local functional testing and the final UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. The Vercel URL is recorded above. Verification of the hosted PHP version, final visual approval, pushing the branch and merging remain pending.
 

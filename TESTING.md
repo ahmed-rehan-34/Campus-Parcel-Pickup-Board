@@ -38,6 +38,7 @@ The API review passed 31 integration checks before the automated test scripts we
 - Staff view and Parcel register headings align on desktop.
 - Layouts at 320, 390, 768, 1024 and 1280px have no horizontal overflow; narrow reflow and 44px control heights were checked.
 - Source Sans 3 and DM Mono load locally. No IBM fonts are used.
+- Orange brand text and panel rules appear on sign-in, staff and student views. Workflow outlines and Notified labels use orange; responsive layouts and desktop heading alignment passed again after this colour update.
 - Loading, success, empty and error states appear during Fetch interactions.
 - Search, status preferences, clearing filters and recipient autofill work. The board also works with browser storage blocked.
 - Failed saves preserve input. Edit, delete, pickup and return cancellation preserve the record.

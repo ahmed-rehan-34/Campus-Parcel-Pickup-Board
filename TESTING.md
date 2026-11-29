@@ -1,41 +1,51 @@
-# Manual testing checklist
+# Assignment 2 testing
 
-All items were confirmed as completed on 10 November 2026. Refresh the page whenever you need the original sample records.
+Verified on 29 November 2026 with PHP 8.5.12, PDO SQLite and Chrome, using fictional records. Functional checks passed; final visual approval and deployment remain pending.
 
-**Application:** [Live site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/). The same checks can be repeated on the deployed app; the offline check uses the local files.
+## Completed checks
 
-- [x] Open `index.html` without a server or internet connection; styling and Barlow / DM Mono fonts load.
-- [x] Staff opens first with eight parcels covering all statuses. Switching views shows only the selected view and updates its active button.
-- [x] Empty or whitespace-only recipient/courier fields are rejected without adding a parcel.
-- [x] Invalid student IDs such as `2024-01` and tracking numbers outside the 3–40 letter/digit/hyphen format are rejected.
-- [x] Tracking `tcs104826` is rejected as a duplicate of `TCS104826`, without adding an activity event.
-- [x] The optional note field allows at most 200 characters.
-- [x] Log a fictional parcel using ID `2024-099` and tracking `TEST-099`; it appears as Arrived with a timestamp and one logged event.
-- [x] Pasted IDs, tracking numbers and pickup codes are trimmed without truncation; each new parcel receives a unique six-character code.
-- [x] Text such as `<b>Test</b>` entered in a name/note displays literally rather than becoming HTML.
-- [x] Staff search ignores name case, matches names/IDs and combines correctly with status filters.
-- [x] No matches shows an empty state; Clear filters restores all parcels and focuses the search field.
-- [x] Student initially sees lookup guidance without everybody's parcels; blank searches are rejected.
-- [x] Student lookup `2024-002` shows Hamza Ali's Notified parcel with code `K7M4Q2`.
-- [x] Student lookup `Ayesha` or full ID `2024-001` finds both deliveries; partial ID `2024` does not list unrelated students.
-- [x] Student status filtering and empty-state feedback work; a new lookup resets the status filter.
-- [x] Student results contain no internal notes or staff actions. Only Notified/Unclaimed parcels show pickup codes.
-- [x] Mark an Arrived parcel as Notified; its badge, available action and activity history update. Pickup is unavailable before notification.
-- [x] Verify pickup opens a labelled code field with focus; cancelling closes it and restores focus. Opening another panel closes the previous one.
-- [x] Empty/malformed pickup codes are rejected without changing the parcel status.
-- [x] Enter `ZZZZZZ` for `P-002`; an error appears, status stays Notified and one failure event is logged without exposing the entered code.
-- [x] Paste ` k7m4q2 ` for `P-002`; it becomes Collected with a timestamp and cannot be collected again.
-- [x] Collected/Returned student results show the outcome without a pickup code or further actions.
-- [x] An Unclaimed parcel can still be collected with its correct code before it is returned.
-- [x] Cancel Return to sender for `P-003`; it stays Unclaimed. Confirming the return records Returned status, time and history.
-- [x] Temporarily backdate an Arrived/Notified sample to `arrivedAt: daysAgo(8)` in `js/data.js`; after reload it becomes Unclaimed. Restore the original value afterward.
-- [x] Repeated overdue checks do not duplicate Unclaimed events or alter Collected/Returned parcels.
-- [x] New parcels appear only when added through the Staff logging form; waiting does not generate automatic arrivals.
-- [x] An overdue update preserves an active pickup-code entry.
-- [x] Reopening Student starts a fresh lookup. Refreshing restores all eight samples and discards session changes.
-- [x] Desktop shows form/register side by side; tablet stacks them; mobile also stacks filters and parcel details.
-- [x] Long tracking numbers, names and search text wrap without horizontal page scrolling. Text at 200% size remains usable.
-- [x] Tab, Shift+Tab, Enter and Space work with visible focus, logical order and a usable skip link.
-- [x] After an action removes its focused button, focus moves to the parcel heading or register heading if filtered out.
-- [x] Activity entries show timestamps/parcel IDs, appear newest first and do not expose pickup codes.
-- [x] No unexpected JavaScript errors appear in the browser console during these checks.
+The API review passed 31 integration checks before the automated test scripts were removed. The browser walkthrough used a separate database so the main demo records stayed intact. After the final UI refinements, browser checks passed again for CRUD, pickup and return workflows, filtering, error recovery, session handling and responsive layout. Updated desktop, tablet and mobile screenshots are included in `screenshots/`.
+
+| Case | Expected and observed result |
+|------|------------------------------|
+| Missing, malformed or wrong-type input | Server returns 422 with useful feedback; no invalid record is saved |
+| Successful create and update | Parcel appears without reloading; the edited courier and note survive refresh |
+| Duplicate tracking or unknown student ID | Rejected; the saved record stays unchanged |
+| Signed-out request | 401; no parcel records returned |
+| Student access to another recipient or staff action | Other recipients are excluded; staff actions return 403 |
+| Missing or invalid CSRF token | 403; no parcel change |
+| Invalid status change or missing parcel | 409 or 404; no repeated success event |
+| Wrong and correct pickup codes | Wrong code is rejected; the correct code collects once |
+| Delete cancellation and confirmation | Cancel preserves the parcel; confirmation removes it and retains history |
+| Seven-day overdue and return | Unclaimed is recorded once; return persists as a final state |
+| Restarting PHP and rerunning ordinary seed | Saved records and passwords remain intact |
+| User text and private files | HTML-like text displays literally; database and credentials are inaccessible through the public server |
+| Repeated password/code failures | A one-minute retry pause applies |
+| Invalid JSON, request methods and oversized input | Appropriate errors returned; saved data stays intact |
+
+## Browser review
+
+- Staff view and Parcel register headings align on desktop.
+- Layouts at 320, 390, 768, 1024 and 1280px have no horizontal overflow; narrow reflow and 44px control heights were checked.
+- Source Sans 3 and DM Mono load locally. No IBM fonts are used.
+- Loading, success, empty and error states appear during Fetch interactions.
+- Search, status preferences, clearing filters and recipient autofill work. The board also works with browser storage blocked.
+- Failed saves preserve input. Edit, delete, pickup and return cancellation preserve the record.
+- Student accounts show only their own deliveries; final states omit pickup codes and further actions.
+- Open pickup input retains its value and focus during refresh. Older search responses cannot replace newer results.
+- Offline and malformed responses show errors; Refresh recovers. An ended session hides the protected workspace and offers sign-in.
+- Keyboard skip links, focus placement and invalid sign-in feedback work. No JavaScript exceptions occurred.
+
+## Manual walkthrough
+
+1. Follow the README setup and open the generated local account file.
+2. Sign in as staff. Submit a missing required field, then create a parcel for `2024-099` with a unique tracking number.
+3. Edit its courier or note, reload and verify the stored change. Try reusing its tracking number on another arrival.
+4. Create another arrival; cancel Delete once, then confirm it. Check Recent activity.
+5. Mark the first parcel Notified. Sign in as `2024-099` to get its pickup code; search for another student's ID and confirm no records appear.
+6. Return to staff. Verify pickup with an incorrect code first, then the correct code. Confirm collection cannot be repeated.
+7. Cancel and then confirm a return on a seeded Unclaimed parcel. Check search, filtering and empty results.
+8. Resize the window, navigate by keyboard and briefly disconnect the browser network to try Refresh recovery.
+9. Sign out and visit `api/parcels.php`; expect a 401 response. Restart PHP and confirm the records remain after signing in again.
+
+Do not use `--reset` unless you intend to discard demo changes. Keep generated passwords and database files out of Git.

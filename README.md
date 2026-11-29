@@ -1,99 +1,123 @@
 # Campus Parcel Pickup Board
 
-A single-page campus mailroom app built with HTML, CSS and vanilla JavaScript. Staff log arrivals and confirm pickups; students look up their deliveries.
+Assignment 2 extends idea **39**, Campus Parcel Pickup Board, with PHP 8.5, PDO, SQLite, sessions and Fetch. Staff manage the parcel register; signed-in students see only their own deliveries.
 
-**Assignment idea:** Campus Parcel Pickup Board
+## What changed in Assignment 2
 
-**Live app:** [Campus Parcel Pickup Board](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/)
+Assignment 1 provided the responsive HTML, CSS and JavaScript interface with dummy parcel data. Assignment 2 keeps the same mailroom problem, parcel records and visual identity, and connects the interface to a PHP server and a persistent SQLite database.
 
-## Run the app
+- Staff can create, read, edit and delete arrivals, record notification, verify pickup codes and return unclaimed parcels. Recent activity records these changes.
+- Students sign in to view their own deliveries and obtain collection codes. PHP checks access and validates every change.
+- Fetch and async/await update the register without a full-page reload, with loading, success, empty and error feedback.
+- The interface has aligned section headings, compact action buttons, clearer form hints and responsive layouts. The project keeps its green, cream and orange palette with locally bundled Source Sans 3 and DM Mono.
 
-Use the live app above, or run it locally:
+The source is organised into `app/`, `database/` and `public/`, with screenshots and ignored local storage alongside them. Automated test scripts and temporary review files were removed after verification; the results and manual walkthrough remain in [TESTING.md](TESTING.md).
 
-1. Download or clone the repository.
-2. Open `index.html` in a modern browser with JavaScript enabled.
+## Run locally
 
-No installation, build step, server or internet connection is needed. Keep the `css/`, `js/` and `fonts/` folders alongside `index.html`.
+Requirements: PHP 8.5 with PDO SQLite. No framework, package installation or build step is needed.
 
-The app starts with eight fictional parcels. Changes are held in browser memory and reset on refresh; separate browsers do not share records.
+From the repository folder:
 
-## Features
-
-- Staff and Student views, switched from the header.
-- Parcel logging with required fields, format checks and duplicate tracking detection.
-- Search by name or student ID, combined with status filters.
-- Six-character pickup codes, verified before collection.
-- Seven-day overdue flagging, late collection and confirmed returns.
-- Timestamped activity history.
-
-Add new arrivals yourself using the Staff logging form. Parcel statuses are Arrived, Notified, Collected, Unclaimed and Returned. Collected/Returned parcels have no further actions. Internal notes stay in the Staff view.
-
-## Project structure
-
-```text
-Assignment-1/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── data.js             # eight fictional sample parcels
-│   └── app.js              # rendering, forms, filters and workflow
-├── fonts/                  # Barlow and DM Mono font files, licences and source note
-├── screenshots/            # README screenshots and design wireframes
-├── DESIGN.md               # approved design and workflow rules
-├── design-artifact.html    # static visual design reference
-├── TESTING.md              # manual verification checklist
-└── README.md
+```powershell
+php -d extension=pdo_sqlite database/seed.php
+php -d extension=pdo_sqlite -S 127.0.0.1:8000 -t public public/router.php
 ```
 
-CSS uses Grid, Flexbox and breakpoints at 900px and 600px. Barlow is used for the interface; DM Mono is used for IDs, tracking numbers and timestamps. The locked palette and wireframes are documented in [DESIGN.md](DESIGN.md).
+Open **http://127.0.0.1:8000/login.php**. Leave the server terminal running.
 
-## Design note (WDLC)
+The seed script creates eight fictional parcels and nine accounts. Random passwords are saved locally in `storage/demo-accounts.txt`, which is excluded from Git. Open that file to sign in:
 
-| Phase | Status | Outcome |
-|-------|--------|---------|
-| Planning | Complete | Staff/student workflows and browser-only Assignment 1 scope defined |
-| Analysis | Complete | Validation, status transitions, sample records and expected interactions specified in DESIGN.md |
-| Design | Complete | Colours, typography, responsive layouts, wireframes and component states established |
-| Implementation | Complete | HTML structure, responsive CSS and JavaScript workflows implemented |
-| Testing | Complete | Manual checklist verified; development browser checks passed |
-| Deployment | Complete | Application published on GitHub Pages; live link provided above |
+- Staff username: `staff`.
+- Student usernames: `2024-001`, `2024-002`, `2024-003`, `2024-004`, `2024-005`, `2024-006`, `2024-008`, `2024-099`.
+- The locally generated student password is shared only by these fictional demo accounts.
 
+If PDO SQLite is already enabled, omit `-d extension=pdo_sqlite`. On Windows, the supplied PHP distribution needs `php_pdo_sqlite.dll` and `libsqlite3.dll`; the PHP extension directory must be configured correctly.
 
-## Client vs server
+Running the seed script again keeps the existing database. To intentionally discard local records and generate a fresh demo, stop the server and run:
 
-Assignment 1 is browser-only, and one part of the topic makes that limitation worth stating plainly: **secure code handling**.
+```powershell
+php -d extension=pdo_sqlite database/seed.php --reset
+```
 
-Checking a pickup code in JavaScript isn't real security. Anyone can open DevTools and read the code straight off the parcel object. Same story for the staff/student toggle — it's a view switch, not authentication. For this stage that's acceptable: the goal is to demonstrate the workflow and the state transitions, and the README says so rather than pretending the check is safe.
+Resetting also generates new demo passwords. All parcel changes normally survive refreshes and server restarts.
 
-Possible backend extensions, subject to the later assignment briefs:
+## What to try
 
-- Pickup codes are generated and verified **server-side**; the client sends the code and gets back yes/no, never the code list.
-- Real **authentication** replaces the view toggle — staff and students get separate accounts and permissions.
-- Parcels and the audit trail persist in a database, and every state transition is **validated on the server** (the browser can't be trusted to enforce them).
-- A shared backend can provide asynchronous updates when other staff add or change parcels.
+1. Sign in as `staff` and log a parcel for `2024-099`, using a unique tracking number.
+2. Edit its courier or note. Refresh the page to check that the change remains.
+3. Log a second mistaken arrival and use Delete. Cancelling keeps it; confirming removes it and retains its activity history.
+4. Mark the first arrival Notified. Sign out, then sign in as `2024-099` to obtain its pickup code.
+5. Sign back in as staff and use Verify pickup. Try a wrong code, then the correct one.
+6. Check that Collected parcels cannot be collected again. Try returning one of the seeded Unclaimed parcels.
+
+The Arrived state allows correction and deletion. After notification or overdue flagging, the normal collection/return workflow applies. Collected and Returned are final states. A notification is recorded by staff; this app does not send email or SMS.
+
+The demo uses existing student accounts. A parcel's student ID must match one of the listed accounts. Staff can search by partial name or student ID; students can search only within their own records.
+
+## Database and protection
+
+`database/schema.sql` defines users, parcels and activity. The seed script anchors sample dates once and generates pickup codes on the server. PHP flags Arrived/Notified parcels as Unclaimed after seven elapsed days when the board is read or a parcel action is handled. While open, the board refreshes once per minute.
+
+| Table | Stores |
+|-------|--------|
+| `users` | Staff/student identities, password hashes and student IDs |
+| `parcels` | Recipient, courier, tracking number, staff note, pickup code, status and timestamps |
+| `activity` | Parcel labels, actions, responsible users and event times; history remains after deletion |
+
+Every query containing request data uses PDO prepared statements. PHP validates field types, lengths, formats, ownership and permitted status changes. Tracking numbers are unique regardless of letter case. Parcel mutations and activity entries share a transaction. Deleted parcel IDs are retained in history and are not reused.
+
+Passwords are hashed. Sessions use HttpOnly/SameSite cookies and expire after 30 minutes of inactivity; HTTPS enables Secure cookies. Login, logout and parcel mutations use CSRF protection. Five incorrect login or pickup-code attempts cause a one-minute pause. Student JSON omits staff notes; staff JSON omits pickup codes. User text is escaped in PHP HTML and displayed with text nodes in JavaScript.
+
+The only browser storage value is the selected status filter, a non-sensitive preference. Credentials, parcel records and pickup codes are not stored there. The database and generated passwords stay in ignored `storage/`, outside the public document root.
+
+## JSON endpoints
+
+| Method and path | Purpose |
+|-----------------|---------|
+| `GET api/parcels.php?q=&status=all` | Authorized parcel search/filter; students receive only their own records |
+| `POST api/parcels.php` | Staff actions: create, edit, delete, notify, collect and return; JSON body and CSRF header required |
+| `GET api/activity.php` | Staff-only recent activity |
+
+Parcel requests use Fetch and async/await. Loading, success, empty and error messages appear without reloading the board. Failed saves preserve the form. Refresh and retry controls recover from network errors. Sign-in and sign-out use ordinary PHP form submissions.
+
+## Files and fonts
+
+```text
+app/                 database, session, login and parcel functions
+database/            schema.sql and seed.php
+public/              PHP pages, API endpoints, style.css, app.js and fonts/
+public/fonts/        Source Sans 3 and DM Mono webfonts, licences and sources
+screenshots/         desktop, tablet and mobile captures
+storage/             ignored local database and demo passwords
+```
+
+The font files are bundled so the interface works without internet access or system font installation. Only Source Sans 3 and DM Mono are used; no IBM fonts are included.
 
 ## Verification
 
-Confirmed all items in [TESTING.md](TESTING.md) as verified on 10 November 2026. Refresh the page to restore the original sample records when repeating a test.
-
-For a quick pickup test, search Student ID `2024-002` to see code `K7M4Q2`. Switch to Staff, search for Hamza Ali and verify the pickup for `P-002`.
+See [TESTING.md](TESTING.md) for the completed checks and a manual walkthrough covering validation, updates, ownership, pickup codes and persistence. Automated test scripts have been removed from the submitted source; running the application needs only PHP and a browser.
 
 ## Screenshots
 
-### Desktop: Staff view
+![Desktop staff register](screenshots/desktop.png)
 
-![Desktop Staff view with parcel logging and register](screenshots/desktop.png)
+![Tablet student deliveries](screenshots/tablet.png)
 
-### Tablet: Student lookup
+![Mobile student collection slip](screenshots/mobile.png)
 
-![Tablet Student lookup showing a parcel and pickup code](screenshots/tablet.png)
+## Assignment branches and demonstration
 
-### Mobile: Student lookup
+Assignment 1 is preserved on `Assignment-1/responsive-interactive-web-app`. Assignment 2 extends it on `Assignment-2/PHP-and-Fetch-App`. The assignment branches remain separate; merging into `main` is pending final review and approval.
 
-![Mobile Student lookup with stacked parcel details](screenshots/mobile.png)
+The existing [GitHub Pages site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/) remains the static Assignment 1 version. Assignment 2 runs through the exact local commands above for testing and class demonstration. Public hosting needs a PHP runtime, persistent data storage and shared session storage, with `public/` as the document root.
 
-## Attribution and AI disclosure
+For the planned Vercel deployment, PHP uses a community runtime. Vercel Functions have a read-only filesystem and temporary scratch space, so the current SQLite database and file-based PHP sessions need a persistent-storage adaptation before deployment. See [Vercel runtimes](https://vercel.com/docs/functions/runtimes). The local application is tested; this deployment adaptation is still pending.
 
-- AI assistance was used for getting help in design, writing documentation, and verifying the workflows.
-- All sample records are fictional. No application libraries, credentials or private student data are included.
+No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Functional testing and the final UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. Final visual approval, deployment, pushing the branch and merging remain pending.
+
+## Attribution and AI assistance
+
+AI assistance was used for UI refinement, PHP/database and JavaScript implementation, documentation, and API/browser verification. The student should review the code and be ready to explain or modify it during the walkthrough.
+
+Source Sans 3 by Adobe and DM Mono by Colophon Foundry are bundled under the SIL Open Font License 1.1. Original source links and licences are in `public/fonts/`. All sample recipients and deliveries are fictional. No real credentials or private student data are included in the source.

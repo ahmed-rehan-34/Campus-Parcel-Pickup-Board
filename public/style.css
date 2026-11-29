@@ -1,22 +1,14 @@
 @font-face {
-  font-family: "Barlow";
-  src: url("../fonts/Barlow-Regular.woff2") format("woff2");
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Barlow";
-  src: url("../fonts/Barlow-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Barlow";
-  src: url("../fonts/Barlow-SemiBold.woff2") format("woff2");
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3-Semibold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,7 +16,7 @@
 
 @font-face {
   font-family: "DM Mono";
-  src: url("../fonts/DMMono-Regular.woff2") format("woff2");
+  src: url("fonts/DMMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -32,32 +24,45 @@
 
 @font-face {
   font-family: "DM Mono";
-  src: url("../fonts/DMMono-Medium.woff2") format("woff2");
+  src: url("fonts/DMMono-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --primary: #021A00;
+  --primary: #23432B;
   --accent: #FF7A14;
   --background: #F1EDE3;
-  --secondary: #6FA05B;
   --highlight: #E2D4B8;
   --supporting-text: #515A55;
   --button-text: #000000;
   --accent-tint: rgba(255, 122, 20, 0.07);
+  --rule: rgba(35, 67, 43, 0.18);
+  --surface: rgba(255, 255, 255, 0.28);
 }
 
 * {
   box-sizing: border-box;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   margin: 0;
   background: var(--background);
   color: var(--primary);
-  font-family: "Barlow", Arial, sans-serif;
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -69,6 +74,7 @@ h1, h2, h3, h4, p {
 h1 {
   font-size: 24px;
   line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 h2, h3 {
@@ -111,7 +117,7 @@ a {
 .app-header {
   background: var(--primary);
   color: var(--background);
-  border-bottom: 3px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
 }
 
 .header-content, main, .app-footer {
@@ -125,60 +131,51 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+main {
+  padding-top: 32px;
+  padding-bottom: 32px;
 }
 
 .brand {
   margin-bottom: 4px;
   color: var(--highlight);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.view-switch {
+.section-intro {
+  margin-bottom: 20px;
+}
+
+.section-intro p {
+  margin-top: 4px;
+  color: var(--supporting-text);
+  font-size: 15px;
+}
+
+.section-heading {
   display: flex;
-  flex-shrink: 0;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  overflow: hidden;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
 }
 
-.view-switch button {
-  min-height: 44px;
-  padding: 10px 20px;
-  border: 0;
-  background: transparent;
-  color: var(--background);
-  font: inherit;
-}
-
-.view-switch button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--button-text);
-  font-weight: 500;
-}
-
-.view-switch button:focus-visible {
-  outline-color: var(--background);
-  outline-offset: -4px;
-}
-
-#demo-note {
-  margin-bottom: 24px;
-  padding: 12px 16px;
-  background: var(--highlight);
-  font-size: 14px;
-}
-
-#staff-heading, #student-heading {
-  margin-bottom: 16px;
+.section-heading [role="status"]:not(:empty) {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .staff-layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
-  gap: 24px;
+  gap: 32px;
   align-items: start;
 }
 
@@ -188,14 +185,19 @@ a {
 
 .panel {
   padding: 20px;
-  border: 1px solid var(--secondary);
-  border-top: 4px solid var(--accent);
-  background: var(--accent-tint);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--primary);
+  background: var(--surface);
 }
 
 .panel > p, #lookup-help {
   margin-top: 4px;
+  color: var(--supporting-text);
   font-size: 14px;
+}
+
+.panel h3, .student-lookup h3 {
+  font-size: 18px;
 }
 
 fieldset {
@@ -209,27 +211,27 @@ legend {
   margin: 16px 0 0;
   padding: 0;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
-  margin: 16px 0;
+  margin: 12px 0;
 }
 
 label {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 input, select, textarea {
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border: 1px solid var(--supporting-text);
   border-radius: 4px;
   background: var(--background);
@@ -238,38 +240,49 @@ input, select, textarea {
 }
 
 textarea {
-  min-height: 88px;
+  min-height: 76px;
   resize: vertical;
 }
 
 small {
   color: var(--supporting-text);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .button {
   min-height: 44px;
   max-width: 100%;
   padding: 10px 16px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--supporting-text);
   border-radius: 4px;
-  background: var(--accent);
-  color: var(--button-text);
+  background: transparent;
+  color: var(--primary);
   font: inherit;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
 
 .button.primary {
-  border-color: var(--primary);
-  font-weight: 600;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-text);
+}
+
+.button.quiet {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .button:enabled:hover {
   border-color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  background: var(--highlight);
+}
+
+.button.primary:enabled:hover {
+  background: var(--primary);
+  color: var(--background);
 }
 
 button:disabled {
@@ -289,10 +302,10 @@ button:disabled {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
-  margin: 16px 0 12px;
-  padding: 16px;
-  border-top: 3px solid var(--secondary);
-  background: var(--accent-tint);
+  margin: 12px 0 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .toolbar .field {
@@ -304,22 +317,29 @@ button:disabled {
   flex: 0 1 170px;
 }
 
+.toolbar .button {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
 #staff-result-count, #student-result-count {
   color: var(--supporting-text);
-  font-size: 14px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
 .register {
   margin: 12px 0 0;
   padding: 0;
-  border: 1px solid var(--secondary);
+  border-top: 1px solid var(--primary);
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
   list-style: none;
 }
 
 .parcel {
   padding: 20px;
-  border-bottom: 1px solid var(--secondary);
+  border-bottom: 1px solid var(--rule);
 }
 
 .parcel:last-child {
@@ -340,7 +360,7 @@ button:disabled {
 
 .parcel-id, .tracking-number, time, .pickup-code, input[name="pickupCode"] {
   font-family: "DM Mono", Consolas, monospace;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   overflow-wrap: anywhere;
 }
@@ -351,11 +371,11 @@ button:disabled {
 }
 
 .badge {
-  padding: 3px 8px;
-  border: 1px solid var(--secondary);
-  border-radius: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--supporting-text);
+  border-radius: 2px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .badge.notified {
@@ -370,7 +390,7 @@ button:disabled {
 }
 
 .badge.unclaimed {
-  border: 2px solid var(--accent);
+  border-color: var(--accent);
   background: var(--highlight);
 }
 
@@ -380,14 +400,28 @@ button:disabled {
 
 .parcel-details {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 6px 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 24px;
   margin: 16px 0;
   font-size: 14px;
 }
 
+.detail {
+  min-width: 0;
+}
+
+.detail-note {
+  grid-column: 1 / -1;
+}
+
+.detail-note dd {
+  color: var(--supporting-text);
+}
+
 .parcel-details dt {
   color: var(--supporting-text);
+  font-size: 12px;
+  margin-bottom: 2px;
 }
 
 .parcel-details dd {
@@ -399,13 +433,28 @@ button:disabled {
 .parcel-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
-.pickup-form, .return-confirmation {
+.parcel-actions .button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.parcel-actions [data-action="delete"] {
+  margin-left: auto;
+  color: var(--supporting-text);
+}
+
+.parcel-actions:empty {
+  display: none;
+}
+
+.pickup-form, .return-confirmation, .delete-confirmation {
   margin-top: 16px;
   padding: 16px;
-  border-top: 1px solid var(--secondary);
+  border-top: 1px dashed var(--supporting-text);
   background: var(--highlight);
 }
 
@@ -413,7 +462,11 @@ button:disabled {
   margin-top: 0;
 }
 
-.pickup-form .button, .return-confirmation .button {
+.pickup-form .field {
+  max-width: 360px;
+}
+
+.pickup-form .button, .return-confirmation .button, .delete-confirmation .button {
   margin: 8px 4px 0 0;
 }
 
@@ -434,10 +487,9 @@ button:disabled {
 }
 
 .activity {
-  margin-top: 32px;
-  padding: 20px;
-  border-top: 3px solid var(--secondary);
-  background: var(--accent-tint);
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--primary);
 }
 
 #activity-list {
@@ -447,21 +499,25 @@ button:disabled {
 }
 
 #activity-list li {
+  display: grid;
+  grid-template-columns: 180px 64px minmax(0, 1fr);
+  gap: 8px 16px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--secondary);
+  border-bottom: 1px solid var(--rule);
   font-size: 14px;
   overflow-wrap: anywhere;
 }
 
 #student-view {
-  max-width: 860px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
 .student-lookup {
   padding: 24px;
-  border-top: 3px solid var(--secondary);
-  background: var(--accent-tint);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--primary);
+  background: var(--surface);
 }
 
 #student-search-form {
@@ -490,23 +546,61 @@ button:disabled {
 }
 
 .pickup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
   margin-top: 16px;
-  padding: 16px;
-  border-left: 4px solid var(--accent);
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
   background: var(--highlight);
 }
 
+.pickup-code-details {
+  padding-right: 24px;
+  border-right: 1px dashed var(--supporting-text);
+}
+
+.pickup-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .pickup-code {
-  margin: 4px 0 8px;
-  font-size: 20px;
+  margin-top: 4px;
+  font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.08em;
 }
 
+.pickup-instructions {
+  font-size: 14px;
+}
+
+.pickup-title {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.pickup-overdue {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
 .app-footer {
-  border-top: 1px solid var(--secondary);
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
   color: var(--supporting-text);
   font-size: 14px;
+}
+
+.app-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 .error, #parcel-form-message.error, #staff-message.error, #student-search-message.error {
@@ -522,6 +616,16 @@ input[aria-invalid="true"] {
 /* Keep inactive views hidden even when other rules set display. */
 [hidden] {
   display: none !important;
+}
+
+@media (min-width: 1200px) {
+  .parcel-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-note {
+    grid-column: 2 / -1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -564,15 +668,10 @@ input[aria-invalid="true"] {
   }
 
   .parcel-details {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+    gap: 12px 16px;
   }
 
-  .parcel-details dd {
-    margin-bottom: 8px;
-  }
-
-  .parcel-actions, #student-search-form {
+  #student-search-form {
     flex-direction: column;
     align-items: stretch;
   }
@@ -581,8 +680,110 @@ input[aria-invalid="true"] {
     flex: auto;
   }
 
-  .pickup-form, .return-confirmation {
+  .pickup-form, .return-confirmation, .delete-confirmation {
     padding: 12px;
   }
 
+  .pickup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .pickup-code-details {
+    padding: 0 0 12px;
+    border-right: 0;
+    border-bottom: 1px dashed var(--supporting-text);
+  }
+
+  #activity-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .activity-description {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  .parcel-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.account-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.account-controls p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.account-controls span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--highlight);
+}
+
+.account-controls .button {
+  padding: 8px 16px;
+  color: var(--background);
+  border-color: var(--highlight);
+}
+
+.account-controls .button:hover {
+  color: var(--primary);
+}
+
+.account-controls .button:focus-visible {
+  outline-color: var(--accent);
+}
+
+.login-layout {
+  max-width: 480px;
+  margin-top: 32px;
+  margin-bottom: 48px;
+}
+
+.login-layout .panel {
+  padding: 28px;
+}
+
+.login-layout h2 {
+  font-size: 24px;
+}
+
+.login-layout form {
+  margin-top: 24px;
+}
+
+.login-layout .field {
+  margin: 16px 0;
+}
+
+.login-layout .button {
+  width: 100%;
+}
+
+#cancel-edit {
+  margin-top: 8px;
+}
+
+[aria-busy="true"] {
+  opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+  .login-layout {
+    margin-top: 16px;
+  }
+
+  .login-layout .panel {
+    padding: 20px;
+  }
 }

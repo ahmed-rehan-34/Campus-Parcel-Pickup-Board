@@ -1,23 +1,23 @@
 # Campus Parcel Pickup Board
 
-Assignment 2 extends idea **39**, Campus Parcel Pickup Board, with PHP 8.5, PDO, SQLite, sessions and Fetch. Staff manage the parcel register; signed-in students see only their own deliveries.
+Assignment 2 extends idea **39**, Campus Parcel Pickup Board, with PHP 8.5, PDO, SQLite locally or a MySQL-compatible hosted database, sessions and Fetch. Staff manage the parcel register; signed-in students see only their own deliveries.
 
 **Vercel demo:** [parcelpickupcampus.vercel.app](https://parcelpickupcampus.vercel.app/). See the deployment status below for the PHP version.
 
 ## What changed in Assignment 2
 
-Assignment 1 provided the responsive HTML, CSS and JavaScript interface with dummy parcel data. Assignment 2 keeps the same mailroom problem, parcel records and visual identity, and connects the interface to a PHP server and a persistent SQLite database.
+Assignment 1 provided the responsive HTML, CSS and JavaScript interface with dummy parcel data. Assignment 2 keeps the same mailroom problem, parcel records and visual identity, and connects the interface to a PHP server and persistent database. SQLite remains the local default; the Vercel configuration uses PDO's MySQL driver for TiDB Cloud.
 
 - Staff can create, read, edit and delete arrivals, record notification, verify pickup codes and return unclaimed parcels. Recent activity records these changes.
 - Students sign in to view their own deliveries and obtain collection codes. PHP checks access and validates every change.
 - Fetch and async/await update the register without a full-page reload, with loading, success, empty and error feedback.
 - The interface has aligned section headings, compact action buttons, clearer form hints and responsive layouts. Orange brand text, panel borders, workflow controls and notification labels balance the green and cream surfaces. Typography uses locally bundled Source Sans 3 and DM Mono.
 
-The source is organised into `app/`, `database/` and `public/`, with screenshots and ignored local storage alongside them. Automated test scripts and temporary review files were removed after verification; the results and manual walkthrough remain in [TESTING.md](TESTING.md).
+The source is organised into `app/`, `database/` and `public/`, with a small Vercel entry point in `api/`, screenshots and ignored local storage alongside them. Automated test scripts and temporary review files were removed after verification; the results and manual walkthrough remain in [TESTING.md](TESTING.md).
 
 ## Run locally
 
-Requirements: PHP 8.5 with PDO SQLite. No framework, package installation or build step is needed.
+Requirements: PHP 8.5 with PDO SQLite. No framework, package installation or build step is needed for local execution. Leave the hosted `DB_DSN` variable unset to use SQLite.
 
 From the repository folder:
 
@@ -70,17 +70,18 @@ The demo uses existing student accounts. A parcel's student ID must match one of
 
 ## Database and protection
 
-`database/schema.sql` defines users, parcels and activity. The seed script anchors sample dates once and generates pickup codes on the server. PHP flags Arrived/Notified parcels as Unclaimed after seven elapsed days when the board is read or a parcel action is handled. While open, the board refreshes once per minute.
+`database/schema.sql` defines the local SQLite tables; `database/schema-mysql.sql` defines their hosted equivalents and a shared session table. The seed script anchors sample dates once and generates pickup codes on the server. PHP flags Arrived/Notified parcels as Unclaimed after seven elapsed days when the board is read or a parcel action is handled. While open, the board refreshes once per minute.
 
 | Table | Stores |
 |-------|--------|
 | `users` | Staff/student identities, password hashes and student IDs |
 | `parcels` | Recipient, courier, tracking number, staff note, pickup code, status and timestamps |
 | `activity` | Parcel labels, actions, responsible users and event times; history remains after deletion |
+| `sessions` (hosted) | Hashed session IDs, PHP session data and expiry times, shared across Vercel instances |
 
 Every query containing request data uses PDO prepared statements. PHP validates field types, lengths, formats, ownership and permitted status changes. Tracking numbers are unique regardless of letter case. Parcel mutations and activity entries share a transaction. Deleted parcel IDs are retained in history and are not reused.
 
-Passwords are hashed. Sessions use HttpOnly/SameSite cookies and expire after 30 minutes of inactivity; HTTPS enables Secure cookies. Login, logout and parcel mutations use CSRF protection. Five incorrect login or pickup-code attempts cause a one-minute pause. Student JSON omits staff notes; staff JSON omits pickup codes. User text is escaped in PHP HTML and displayed with text nodes in JavaScript.
+Passwords are hashed. Sessions use HttpOnly/SameSite cookies and expire after 30 minutes of inactivity; HTTPS and Vercel enable Secure cookies. Local execution uses PHP session files; a configured MySQL connection uses `app/sessions.php` to share sessions through the database. Login, logout and parcel mutations use CSRF protection. Five incorrect login or pickup-code attempts cause a one-minute pause. Student JSON omits staff notes; staff JSON omits pickup codes. User text is escaped in PHP HTML and displayed with text nodes in JavaScript.
 
 The only browser storage value is the selected status filter, a non-sensitive preference. Credentials, parcel records and pickup codes are not stored there. The database and local account-details file stay in ignored `storage/`, outside the public document root.
 
@@ -98,11 +99,14 @@ Parcel requests use Fetch and async/await. Loading, success, empty and error mes
 
 ```text
 app/                 database, session, login and parcel functions
-database/            schema.sql and seed.php
+api/index.php        Vercel entry point for allowed pages and public assets
+database/            SQLite/MySQL schemas and seed.php
 public/              PHP pages, API endpoints, style.css, app.js and fonts/
 public/fonts/        Source Sans 3 and DM Mono webfonts, licences and sources
 screenshots/         desktop, tablet and mobile captures
 storage/             ignored local database and demo passwords
+vercel.json          PHP runtime and request routing
+composer.json        PHP requirement and hosted build seed command; no libraries
 ```
 
 The font files are bundled so the interface works without internet access or system font installation. Only Source Sans 3 and DM Mono are used; no IBM fonts are included.
@@ -127,18 +131,38 @@ The existing [GitHub Pages site](https://ahmed-rehan-34.github.io/Campus-Parcel-
 
 On 29 November 2026, the Vercel home page returned HTTP 200 and loaded the earlier static interface through `js/data.js` and `js/app.js`. Direct requests to `/login.php` and `/api/parcels.php` returned HTTP 403. The URL is available, but these checks do not establish a working deployment of the PHP Assignment 2 application. The functional test results describe the local PHP/SQLite version. Deployment-specific runtime, database and session configuration is not included in this checkout.
 
-Connecting GitHub alone does not configure the PHP backend. The source currently reads only one optional environment variable: `PARCEL_DATABASE`, which selects a local SQLite file path. It does not accept a hosted database URL or database credentials. No environment variables are required for the documented local setup.
+## Deploy the PHP version to Vercel with TiDB Cloud
 
-To host the complete application on Vercel, these changes are still needed:
+The repository now includes the deployment code. No new framework or application library is used. `vercel.json` runs `api/index.php` through the [PHP 8.5 community runtime](https://github.com/vercel-community/php). The entry point allows only the existing pages, JSON endpoints and public assets. Helpers, database scripts, local records and credentials are not public routes; `.vercelignore` also excludes local storage and environment files.
 
-1. Deploy the Assignment 2 branch. The earlier static assets served by the live site match the version on `main`; this does not require merging the assignments.
-2. Configure a PHP 8.5 community runtime and routing so pages and JSON endpoints execute as PHP. See [Vercel runtime configuration](https://vercel.com/docs/functions/configuring-functions/runtime) and the [PHP runtime](https://github.com/vercel-community/php).
-3. Adapt PDO, the schema and the seed script to a hosted database, such as MySQL, and configure its credentials through environment variables. A SQLite file in a Vercel Function cannot provide durable storage, including under `/tmp`. See [Vercel filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support).
-4. Replace default file-based PHP sessions with shared storage so login and CSRF tokens survive requests across function instances. Initialise the hosted database once, then check sign-in, CRUD and persistence on the deployment. Environment-variable changes require a new deployment; see [Vercel environment variables](https://vercel.com/docs/environment-variables).
+1. In TiDB Cloud, use a MySQL-compatible instance and create `campus_parcels`. Copy its connection parameters. If its database password was shared in a screenshot, rotate it before using the connection.
+2. In Vercel Project Settings, choose Framework Preset **Other**, Node.js **22.x**, and the repository root as Root Directory. Leave custom Build/Install Command overrides disabled so the PHP runtime can run Composer's build hook. The committed configuration sets the output directory and routing.
+3. Under **Settings → Environments → Production → Branch Tracking**, select `Assignment-2/PHP-and-Fetch-App`. This does not merge it into `main`.
+4. Under **Settings → Environment Variables**, add the values below for Production and Preview. Use the database password, not a demo sign-in password. Do not put these values in Git.
 
-A PHP 8.5 server with persistent disk storage can instead run the existing SQLite version with fewer code changes. Its document root must be `public/`, and its SQLite directory and PHP session directory must be writable and persistent.
+| Variable | Value |
+|----------|-------|
+| `DB_DSN` | `mysql:host=YOUR_TIDB_HOST;port=4000;dbname=campus_parcels;charset=utf8mb4` |
+| `DB_USER` | The complete username copied from TiDB Cloud, including its prefix |
+| `DB_PASSWORD` | Your current, privately stored database password |
+| `DB_SSL_CA` (optional) | Path to a trusted CA bundle; normally leave unset on Vercel |
 
-No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Local functional testing and the final UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. The Vercel URL is recorded above. Verification of the hosted PHP version, final visual approval, pushing the branch and merging remain pending.
+The connection requires TLS and verifies the server certificate. The app detects the runtime's trusted CA bundle; TiDB's `<CA_PATH>` is a placeholder for such a file path, not a value to copy into ENV. See [TiDB TLS requirements](https://docs.pingcap.com/tidbcloud/secure-connections-to-serverless-clusters/). `PARCEL_DATABASE` remains an optional local SQLite path and is not needed on Vercel.
+
+5. Push the prepared Assignment 2 branch and deploy it. The runtime executes Composer's `vercel` script, which runs `database/seed.php`. The script creates missing tables and adds the eight fictional parcels only when the users table is empty. Later builds keep records, account changes and activity. Hosted `--reset` is disabled; build failures do not print connection credentials.
+6. Check the build logs, then sign in using the demo accounts above. Verify create/edit/delete, student ownership, pickup verification and logout. Sign back in later to confirm persistence. Keep this hosted verification separate from the completed local results in TESTING.
+
+Environment-variable changes apply only to new deployments, so redeploy after changing them. See [Vercel environment variables](https://vercel.com/docs/environment-variables). A SQLite file, including one under `/tmp`, is unsuitable for persistent Vercel data; see [filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support).
+
+To check the Vercel entry point locally with SQLite, use:
+
+```powershell
+php -d extension=pdo_sqlite -S 127.0.0.1:8001 api/index.php
+```
+
+For a direct local TiDB connection, enable `pdo_mysql` and `openssl`, set the three required database variables in the current terminal, and supply `DB_SSL_CA` if your local PHP installation lacks a trusted CA bundle. Run the seed script before starting PHP. This uses the remote database, so leave `DB_DSN` unset when testing local SQLite.
+
+No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Local functional testing and the UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. The TiDB/Vercel code is prepared; connection verification with privately configured credentials, hosted workflow testing, final visual approval, pushing the latest changes and merging remain pending.
 
 ## Attribution and AI assistance
 

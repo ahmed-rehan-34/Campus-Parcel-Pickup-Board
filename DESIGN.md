@@ -4,7 +4,7 @@
 
 The application replaces a paper parcel register with a searchable record of arrivals, notification status and collections. Its primary objective is to help mailroom staff process parcels and let students identify deliveries ready for pickup.
 
-The application keeps its semantic HTML, CSS and vanilla JavaScript interface and adds PHP 8.5, PDO and SQLite. Staff and student workspaces share a header and use session-based access.
+The application keeps its semantic HTML, CSS and vanilla JavaScript interface and adds PHP 8.5 and PDO. SQLite is used locally; the hosted configuration uses TiDB Cloud through the MySQL driver. Staff and student workspaces share a header and use session-based access.
 
 Assignment 2 refines the existing design rather than replacing it: section headings align, result counts sit beside headings, secondary actions use quieter styling and form hints are shorter. The sign-in form uses the same typography, colours and controls as the board. Current screenshots show this implementation.
 
@@ -100,7 +100,7 @@ The heading order and keyboard sequence follow the visual reading order. A skip 
 
 ## Data and client-server boundary
 
-Users, parcels and activity persist in SQLite outside the public document root. PHP enforces ownership, CSRF protection, field validation and all status transitions. User-supplied values use prepared statements. A mutation and its activity event share a transaction.
+Users, parcels and activity persist in SQLite outside the public document root locally, or in the configured hosted MySQL-compatible database. Hosted PHP sessions share a database table; local sessions use PHP's file storage. The Vercel entry point exposes only the existing public pages and assets. PHP enforces ownership, CSRF protection, field validation and all status transitions. User-supplied values use prepared statements. A mutation and its activity event share a transaction.
 
 Student responses omit internal notes. Staff responses omit pickup codes. Only the owning student receives a code when collection is available; staff submit the presented code for server verification. Collected and Returned remain final states.
 

@@ -6,6 +6,38 @@ function database(bool $create = false): PDO
     if ($connection instanceof PDO) {
         return $connection;
     }
+    $dsn = getenv('DB_DSN') ?: '';
+    if ($dsn !== '') {
+        if (!str_starts_with($dsn, 'mysql:') || !getenv('DB_USER') || !getenv('DB_PASSWORD')) {
+            throw new RuntimeException('Configure the MySQL DSN, username and password.');
+        }
+        // TiDB uses a publicly trusted certificate. Never disable TLS verification.
+        $locations = function_exists('openssl_get_cert_locations') ? openssl_get_cert_locations() : [];
+        $ca = getenv('DB_SSL_CA') ?: '';
+        if ($ca === '') {
+            foreach ([$locations['ini_cafile'] ?? '', $locations['default_cert_file'] ?? '', '/etc/pki/tls/certs/ca-bundle.crt', '/etc/ssl/certs/ca-certificates.crt', '/etc/ssl/cert.pem'] as $candidate) {
+                if ($candidate !== '' && is_file($candidate)) {
+                    $ca = $candidate;
+                    break;
+                }
+            }
+        }
+        if (!is_file($ca)) {
+            throw new RuntimeException('Configure DB_SSL_CA with a trusted CA bundle path.');
+        }
+        $connection = new PDO($dsn, getenv('DB_USER'), getenv('DB_PASSWORD'), [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+            PDO::ATTR_TIMEOUT => 10,
+            Pdo\Mysql::ATTR_SSL_CA => $ca,
+            Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT => true,
+        ]);
+        return $connection;
+    }
+    if (getenv('VERCEL') === '1') {
+        throw new RuntimeException('Configure the hosted database before deploying.');
+    }
     $file = getenv('PARCEL_DATABASE') ?: dirname(__DIR__) . '/storage/parcels.sqlite';
     if (!$create && !is_file($file)) {
         throw new RuntimeException('Run the database seed script before opening the app.');
@@ -96,16 +128,38 @@ function request_data(): array
     return get_object_vars($data);
 }
 
+function secure_request(): bool
+{
+    return getenv('VERCEL') === '1' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+}
+
 if (PHP_SAPI !== 'cli') {
     ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.gc_maxlifetime', '1800');
     session_name('parcel_session');
     session_set_cookie_params([
         'httponly' => true,
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => secure_request(),
         'samesite' => 'Lax',
         'path' => '/',
     ]);
-    session_start();
+    try {
+        if (getenv('DB_DSN')) {
+            require __DIR__ . '/sessions.php';
+            ini_set('session.gc_probability', '1');
+            ini_set('session.gc_divisor', '100');
+            session_set_save_handler(new DatabaseSessions(database()), true);
+        }
+        if (!session_start()) {
+            throw new RuntimeException('Could not start the session.');
+        }
+    } catch (Throwable $error) {
+        error_log('Session setup failed: ' . get_class($error));
+        http_response_code(503);
+        header('Content-Type: text/plain; charset=utf-8');
+        exit('The service is temporarily unavailable. Please try again later.');
+    }
     $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');

@@ -6,6 +6,11 @@ if (PHP_SAPI !== 'cli') {
 require dirname(__DIR__) . '/app/bootstrap.php';
 require dirname(__DIR__) . '/app/parcels.php';
 
+set_exception_handler(function (Throwable $error): never {
+    fwrite(STDERR, 'Database setup failed (' . get_class($error) . "). Check the connection settings, TLS and schema support.\n");
+    exit(1);
+});
+
 function save_demo_accounts(string $databaseFile, string $staffPassword, string $studentPassword): void
 {
     $credentialsFile = dirname($databaseFile) . '/demo-accounts.txt';
@@ -21,35 +26,57 @@ $staffPassword = 'staff123';
 $studentPassword = 'student@123';
 $studentUsernames = ['2024-001' => 'student1', '2024-002' => 'student2', '2024-003' => 'student3'];
 $root = dirname(__DIR__);
+$hosted = (getenv('DB_DSN') ?: '') !== '';
+$reset = in_array('--reset', $argv, true);
+if (getenv('VERCEL') === '1' && !$hosted) {
+    fwrite(STDERR, "Set DB_DSN, DB_USER and DB_PASSWORD before deploying.\n");
+    exit(1);
+}
+if ($hosted && $reset) {
+    fwrite(STDERR, "Hosted reset is disabled. The seed script never discards hosted records.\n");
+    exit(1);
+}
 $file = getenv('PARCEL_DATABASE') ?: $root . '/storage/parcels.sqlite';
-if (is_file($file)) {
-    if (!in_array('--reset', $argv, true)) {
-        if (in_array('--update-accounts', $argv, true)) {
-            $db = database();
-            $db->beginTransaction();
-            $statement = $db->prepare("UPDATE users SET password_hash = ?, login_failures = 0, locked_until = 0 WHERE username = 'staff' AND role = 'staff'");
-            $statement->execute([password_hash($staffPassword, PASSWORD_DEFAULT)]);
-            $statement = $db->prepare("UPDATE users SET password_hash = ?, login_failures = 0, locked_until = 0 WHERE role = 'student'");
-            $statement->execute([password_hash($studentPassword, PASSWORD_DEFAULT)]);
-            $statement = $db->prepare("UPDATE users SET username = ? WHERE student_id = ? AND role = 'student'");
-            foreach ($studentUsernames as $studentId => $username) {
-                $statement->execute([$username, $studentId]);
-            }
-            $db->commit();
-            save_demo_accounts($file, $staffPassword, $studentPassword);
-            echo "Updated demo logins; parcel records and activity were kept.\n";
-            exit;
-        }
-        echo "Database already exists; your records were kept. Use --update-accounts to apply demo logins, or --reset to discard records.\n";
-        exit;
-    }
+if (!$hosted && $reset && is_file($file)) {
     unlink($file);
 }
-if (!is_dir(dirname($file))) {
+$existing = !$hosted && is_file($file);
+if (!$hosted && !is_dir(dirname($file))) {
     mkdir(dirname($file), 0770, true);
 }
 $db = database(true);
-$db->exec(file_get_contents(__DIR__ . '/schema.sql'));
+if ($hosted) {
+    // MySQL DDL commits separately; seed records are inserted in one transaction below.
+    foreach (explode(';', file_get_contents(__DIR__ . '/schema-mysql.sql')) as $sql) {
+        if (trim($sql) !== '') {
+            $db->exec($sql);
+        }
+    }
+    $existing = (int) $db->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0;
+} elseif (!$existing) {
+    $db->exec(file_get_contents(__DIR__ . '/schema.sql'));
+}
+if ($existing) {
+    if (in_array('--update-accounts', $argv, true)) {
+        $db->beginTransaction();
+        $statement = $db->prepare("UPDATE users SET password_hash = ?, login_failures = 0, locked_until = 0 WHERE username = 'staff' AND role = 'staff'");
+        $statement->execute([password_hash($staffPassword, PASSWORD_DEFAULT)]);
+        $statement = $db->prepare("UPDATE users SET password_hash = ?, login_failures = 0, locked_until = 0 WHERE role = 'student'");
+        $statement->execute([password_hash($studentPassword, PASSWORD_DEFAULT)]);
+        $statement = $db->prepare("UPDATE users SET username = ? WHERE student_id = ? AND role = 'student'");
+        foreach ($studentUsernames as $studentId => $username) {
+            $statement->execute([$username, $studentId]);
+        }
+        $db->commit();
+        if (!$hosted) {
+            save_demo_accounts($file, $staffPassword, $studentPassword);
+        }
+        echo "Updated demo logins; parcel records and activity were kept.\n";
+    } else {
+        echo "Database already exists; your records were kept. Use --update-accounts to apply demo logins.\n";
+    }
+    exit;
+}
 $students = [
     '2024-001' => 'Ayesha Khan', '2024-002' => 'Hamza Ali', '2024-003' => 'Sara Ahmed',
     '2024-004' => 'Bilal Hassan', '2024-005' => 'Zainab Malik', '2024-006' => 'Omar Farooq',
@@ -94,5 +121,7 @@ foreach ($samples as [$studentId, $courier, $tracking, $note, $status, $age, $no
     }
 }
 $db->commit();
-save_demo_accounts($file, $staffPassword, $studentPassword);
+if (!$hosted) {
+    save_demo_accounts($file, $staffPassword, $studentPassword);
+}
 echo "Created eight fictional parcels and nine accounts.\n";

@@ -12,6 +12,8 @@ A demo is online at [parcelpickupcampus.vercel.app](https://parcelpickupcampus.v
 
 The PHP Assignment 2 workflows and persistence have therefore not been verified on Vercel. All functional results below refer to the local PHP/SQLite application.
 
+The TiDB connection, MySQL schema, shared session handler and Vercel routing have now been added. After these changes, 31 integration checks passed locally through `api/index.php` with the database session handler tested on an isolated SQLite fixture. Separate checks verified shared session reads, hashed session keys, expiry cleanup and protection against a stale request recreating a logged-out session. This does not verify the MySQL schema or TiDB connectivity; those require the privately configured hosted credentials and a deployed build.
+
 ## Completed checks
 
 The API review passed 31 integration checks before the automated test scripts were removed. The browser walkthrough used a separate database so the main demo records stayed intact. After the final UI refinements, browser checks passed again for CRUD, pickup and return workflows, filtering, error recovery, session handling and responsive layout. Updated desktop, tablet and mobile screenshots are included in `screenshots/`.

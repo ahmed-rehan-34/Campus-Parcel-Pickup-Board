@@ -8,7 +8,7 @@ function sign_in(string $username, string $password): string
         return 'Too many attempts. Wait one minute before trying again.';
     }
     $db = database();
-    $statement = $db->prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE');
+    $statement = $db->prepare('SELECT * FROM users WHERE username = ?');
     $statement->execute([$username]);
     $user = $statement->fetch();
     if ($user && (int) $user['locked_until'] > time()) {

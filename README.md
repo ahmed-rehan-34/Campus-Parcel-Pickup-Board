@@ -125,11 +125,11 @@ See [TESTING.md](TESTING.md) for the completed checks and a manual walkthrough c
 
 ## Assignment branches and demonstration
 
-Assignment 1 is preserved on `Assignment-1/responsive-interactive-web-app`. Assignment 2 extends it on `Assignment-2/PHP-and-Fetch-App`. The assignment branches remain separate; merging into `main` is pending final review and approval.
+Assignment 1 is preserved on `Assignment-1/responsive-interactive-web-app`. Assignment 2 extends it on `Assignment-2/PHP-and-Fetch-App`, the development branch. Vercel production tracks `main`; Assignment 2 changes reach production after final review, an approved merge into `main`, and a push. The assignment branches remain preserved separately.
 
 The existing [GitHub Pages site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/) remains the static Assignment 1 version. A [Vercel demo](https://parcelpickupcampus.vercel.app/) is also online. The local commands above run the PHP Assignment 2 application for development, testing and class demonstration.
 
-On 29 November 2026, the Vercel home page returned HTTP 200 and loaded the earlier static interface through `js/data.js` and `js/app.js`. Direct requests to `/login.php` and `/api/parcels.php` returned HTTP 403. The URL is available, but these checks do not establish a working deployment of the PHP Assignment 2 application. The functional test results describe the local PHP/SQLite version. Deployment-specific runtime, database and session configuration is not included in this checkout.
+Before the PHP deployment changes on 29 November 2026, the Vercel home page returned HTTP 200 and loaded the earlier static interface through `js/data.js` and `js/app.js`. Direct requests to `/login.php` and `/api/parcels.php` returned HTTP 403. These checks do not establish a working PHP deployment. The checkout now includes runtime, database and session support, with setup instructions below; hosted verification remains pending.
 
 ## Deploy the PHP version to Vercel with TiDB Cloud
 
@@ -137,7 +137,7 @@ The repository now includes the deployment code. No new framework or application
 
 1. In TiDB Cloud, use a MySQL-compatible instance and create `campus_parcels`. Copy its connection parameters. If its database password was shared in a screenshot, rotate it before using the connection.
 2. In Vercel Project Settings, choose Framework Preset **Other**, Node.js **22.x**, and the repository root as Root Directory. Leave custom Build/Install Command overrides disabled so the PHP runtime can run Composer's build hook. The committed configuration sets the output directory and routing.
-3. Under **Settings → Environments → Production → Branch Tracking**, select `Assignment-2/PHP-and-Fetch-App`. This does not merge it into `main`.
+3. Under **Settings → Environments → Production → Branch Tracking**, select `main`. Keep `Assignment-2/PHP-and-Fetch-App` as the development branch; its deployments are previews. Changing Vercel's branch setting does not merge any code.
 4. Under **Settings → Environment Variables**, add the values below for Production and Preview. Use the database password, not a demo sign-in password. Do not put these values in Git.
 
 | Variable | Value |
@@ -149,7 +149,7 @@ The repository now includes the deployment code. No new framework or application
 
 The connection requires TLS and verifies the server certificate. The app detects the runtime's trusted CA bundle; TiDB's `<CA_PATH>` is a placeholder for such a file path, not a value to copy into ENV. See [TiDB TLS requirements](https://docs.pingcap.com/tidbcloud/secure-connections-to-serverless-clusters/). `PARCEL_DATABASE` remains an optional local SQLite path and is not needed on Vercel.
 
-5. Push the prepared Assignment 2 branch and deploy it. The runtime executes Composer's `vercel` script, which runs `database/seed.php`. The script creates missing tables and adds the eight fictional parcels only when the users table is empty. Later builds keep records, account changes and activity. Hosted `--reset` is disabled; build failures do not print connection credentials.
+5. Push Assignment 2 changes for preview testing. After final review and explicit approval, merge the completed work into `main` and push `main` to trigger production deployment. The runtime executes Composer's `vercel` script, which runs `database/seed.php`. The script creates missing tables and adds the eight fictional parcels only when the users table is empty. Later builds keep records, account changes and activity. Hosted `--reset` is disabled; build failures do not print connection credentials.
 6. Check the build logs, then sign in using the demo accounts above. Verify create/edit/delete, student ownership, pickup verification and logout. Sign back in later to confirm persistence. Keep this hosted verification separate from the completed local results in TESTING.
 
 Environment-variable changes apply only to new deployments, so redeploy after changing them. See [Vercel environment variables](https://vercel.com/docs/environment-variables). A SQLite file, including one under `/tmp`, is unsuitable for persistent Vercel data; see [filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support).

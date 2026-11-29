@@ -2,6 +2,8 @@
 
 Assignment 2 extends idea **39**, Campus Parcel Pickup Board, with PHP 8.5, PDO, SQLite, sessions and Fetch. Staff manage the parcel register; signed-in students see only their own deliveries.
 
+**Vercel demo:** [parcelpickupcampus.vercel.app](https://parcelpickupcampus.vercel.app/). See the deployment status below for the PHP version.
+
 ## What changed in Assignment 2
 
 Assignment 1 provided the responsive HTML, CSS and JavaScript interface with dummy parcel data. Assignment 2 keeps the same mailroom problem, parcel records and visual identity, and connects the interface to a PHP server and a persistent SQLite database.
@@ -110,11 +112,11 @@ See [TESTING.md](TESTING.md) for the completed checks and a manual walkthrough c
 
 Assignment 1 is preserved on `Assignment-1/responsive-interactive-web-app`. Assignment 2 extends it on `Assignment-2/PHP-and-Fetch-App`. The assignment branches remain separate; merging into `main` is pending final review and approval.
 
-The existing [GitHub Pages site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/) remains the static Assignment 1 version. Assignment 2 runs through the exact local commands above for testing and class demonstration. Public hosting needs a PHP runtime, persistent data storage and shared session storage, with `public/` as the document root.
+The existing [GitHub Pages site](https://ahmed-rehan-34.github.io/Campus-Parcel-Pickup-Board/) remains the static Assignment 1 version. A [Vercel demo](https://parcelpickupcampus.vercel.app/) is also online. The local commands above run the PHP Assignment 2 application for development, testing and class demonstration.
 
-For the planned Vercel deployment, PHP uses a community runtime. Vercel Functions have a read-only filesystem and temporary scratch space, so the current SQLite database and file-based PHP sessions need a persistent-storage adaptation before deployment. See [Vercel runtimes](https://vercel.com/docs/functions/runtimes). The local application is tested; this deployment adaptation is still pending.
+On 29 November 2026, the Vercel home page returned HTTP 200 and loaded the earlier static interface through `js/data.js` and `js/app.js`. Direct requests to `/login.php` and `/api/parcels.php` returned HTTP 403. The URL is available, but these checks do not establish a working deployment of the PHP Assignment 2 application. The functional test results describe the local PHP/SQLite version. Deployment-specific runtime, database and session configuration is not included in this checkout.
 
-No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Functional testing and the final UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. Final visual approval, deployment, pushing the branch and merging remain pending.
+No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Local functional testing and the final UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. The Vercel URL is recorded above. Verification of the hosted PHP version, final visual approval, pushing the branch and merging remain pending.
 
 ## Attribution and AI assistance
 

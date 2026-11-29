@@ -1,6 +1,16 @@
 # Assignment 2 testing
 
-Verified on 29 November 2026 with PHP 8.5.12, PDO SQLite and Chrome, using fictional records. Functional checks passed; final visual approval and deployment remain pending.
+Verified locally on 29 November 2026 with PHP 8.5.12, PDO SQLite and Chrome, using fictional records. Local functional checks passed; final visual approval remains pending.
+
+A demo is online at [parcelpickupcampus.vercel.app](https://parcelpickupcampus.vercel.app/). Read-only checks on 29 November 2026 found:
+
+| Live request | Observed result |
+|--------------|-----------------|
+| `/` | HTTP 200; the earlier static interface loads `js/data.js` and `js/app.js` |
+| `/login.php` | HTTP 403 |
+| `/api/parcels.php` | HTTP 403 |
+
+The PHP Assignment 2 workflows and persistence have therefore not been verified on Vercel. All functional results below refer to the local PHP/SQLite application.
 
 ## Completed checks
 

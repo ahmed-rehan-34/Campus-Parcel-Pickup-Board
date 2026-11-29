@@ -8,6 +8,8 @@ The application keeps its semantic HTML, CSS and vanilla JavaScript interface an
 
 Assignment 2 refines the existing design rather than replacing it: section headings align, result counts sit beside headings, secondary actions use quieter styling and form hints are shorter. The sign-in form uses the same typography, colours and controls as the board. Current screenshots show this implementation.
 
+**Vercel demo:** [parcelpickupcampus.vercel.app](https://parcelpickupcampus.vercel.app/). The live home page currently serves the earlier static interface; see README and TESTING for the PHP deployment status. The design described here reflects the local Assignment 2 implementation.
+
 **Local application:** http://127.0.0.1:8000/login.php (see README setup).
 
 ## Users and tasks

@@ -152,6 +152,8 @@ The connection requires TLS and verifies the server certificate. The app detects
 5. Push Assignment 2 changes for preview testing. After final review and explicit approval, merge the completed work into `main` and push `main` to trigger production deployment. The runtime executes Composer's `vercel` script, which runs `database/seed.php`. The script creates missing tables and adds the eight fictional parcels only when the users table is empty. Later builds keep records, account changes and activity. Hosted `--reset` is disabled; build failures do not print connection credentials.
 6. Check the build logs, then sign in using the demo accounts above. Verify create/edit/delete, student ownership, pickup verification and logout. Sign back in later to confirm persistence. Keep this hosted verification separate from the completed local results in TESTING.
 
+If setup reports authentication rejection, copy the complete TiDB username directly as text, including the exact case of its prefix, and verify the current database password. Seed failures report the setup stage, SQLSTATE and driver code without printing connection credentials. A corrected local `.env` must also be re-imported or updated in Vercel before redeploying.
+
 Environment-variable changes apply only to new deployments, so redeploy after changing them. See [Vercel environment variables](https://vercel.com/docs/environment-variables). A SQLite file, including one under `/tmp`, is unsuitable for persistent Vercel data; see [filesystem support](https://vercel.com/docs/functions/runtimes#file-system-support).
 
 To check the Vercel entry point locally with SQLite, use:
@@ -162,7 +164,7 @@ php -d extension=pdo_sqlite -S 127.0.0.1:8001 api/index.php
 
 For a direct local TiDB connection, enable `pdo_mysql` and `openssl`, set the three required database variables in the current terminal, and supply `DB_SSL_CA` if your local PHP installation lacks a trusted CA bundle. Run the seed script before starting PHP. This uses the remote database, so leave `DB_DSN` unset when testing local SQLite.
 
-No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Local functional testing and the UI refinement were completed on 29 November 2026, and the screenshots reflect the refined interface. The TiDB/Vercel code is prepared; connection verification with privately configured credentials, hosted workflow testing, final visual approval, pushing the latest changes and merging remain pending.
+No additional instructor rule or data variant applies, as confirmed by the student. The original seven-day overdue and pickup-code rules are retained. Requirements and visual design carry forward from Assignment 1; this version adds persistence and server permissions. Local testing and a direct TiDB check were completed on 29 November 2026. The TiDB schema, seed preservation, staff/student access, CRUD and shared session persistence were verified through a local PHP server connected to the real database. Production verification on Vercel remains pending after its corrected environment settings are deployed. Detailed results are recorded in TESTING.
 
 ## Attribution and AI assistance
 

@@ -6,8 +6,23 @@ if (PHP_SAPI !== 'cli') {
 require dirname(__DIR__) . '/app/bootstrap.php';
 require dirname(__DIR__) . '/app/parcels.php';
 
-set_exception_handler(function (Throwable $error): never {
-    fwrite(STDERR, 'Database setup failed (' . get_class($error) . "). Check the connection settings, TLS and schema support.\n");
+$setupStage = 'checking configuration';
+set_exception_handler(function (Throwable $error) use (&$setupStage): never {
+    $details = get_class($error);
+    $hint = 'Check the connection settings, TLS and schema support.';
+    if ($error instanceof PDOException) {
+        $details .= ', SQLSTATE ' . ($error->errorInfo[0] ?? $error->getCode());
+        $details .= ', driver ' . ($error->errorInfo[1] ?? 'unknown');
+        if (stripos($error->getMessage(), 'access denied') !== false) {
+            $hint = 'Authentication rejected. Copy the complete TiDB username, including its case-sensitive prefix, and the current database password into Vercel ENV.';
+        } elseif ((int) ($error->errorInfo[1] ?? 0) === 1049) {
+            $hint = 'The database named in DB_DSN does not exist. Create it in TiDB Cloud first.';
+        } elseif ((int) ($error->errorInfo[1] ?? 0) === 2026) {
+            $hint = 'TLS certificate verification failed. Check the trusted CA bundle; do not disable verification.';
+        }
+    }
+    // Report the stage and error codes, never raw connection or query values.
+    fwrite(STDERR, "Database setup failed while $setupStage ($details). $hint\n");
     exit(1);
 });
 
@@ -44,20 +59,25 @@ $existing = !$hosted && is_file($file);
 if (!$hosted && !is_dir(dirname($file))) {
     mkdir(dirname($file), 0770, true);
 }
+$setupStage = 'connecting to the database';
 $db = database(true);
 if ($hosted) {
+    $setupStage = 'creating hosted tables';
     // MySQL DDL commits separately; seed records are inserted in one transaction below.
     foreach (explode(';', file_get_contents(__DIR__ . '/schema-mysql.sql')) as $sql) {
         if (trim($sql) !== '') {
             $db->exec($sql);
         }
     }
+    $setupStage = 'checking existing accounts';
     $existing = (int) $db->query('SELECT COUNT(*) FROM users')->fetchColumn() > 0;
 } elseif (!$existing) {
+    $setupStage = 'creating local tables';
     $db->exec(file_get_contents(__DIR__ . '/schema.sql'));
 }
 if ($existing) {
     if (in_array('--update-accounts', $argv, true)) {
+        $setupStage = 'updating demo accounts';
         $db->beginTransaction();
         $statement = $db->prepare("UPDATE users SET password_hash = ?, login_failures = 0, locked_until = 0 WHERE username = 'staff' AND role = 'staff'");
         $statement->execute([password_hash($staffPassword, PASSWORD_DEFAULT)]);
@@ -82,6 +102,7 @@ $students = [
     '2024-004' => 'Bilal Hassan', '2024-005' => 'Zainab Malik', '2024-006' => 'Omar Farooq',
     '2024-008' => 'Noor Fatima', '2024-099' => 'Demo Student',
 ];
+$setupStage = 'seeding demo accounts and parcels';
 $db->beginTransaction();
 $insertUser = $db->prepare('INSERT INTO users (username, display_name, password_hash, role, student_id) VALUES (?, ?, ?, ?, ?)');
 $insertUser->execute(['staff', 'Mailroom staff', password_hash($staffPassword, PASSWORD_DEFAULT), 'staff', null]);

@@ -10,9 +10,23 @@ A demo is online at [parcelpickupcampus.vercel.app](https://parcelpickupcampus.v
 | `/login.php` | HTTP 403 |
 | `/api/parcels.php` | HTTP 403 |
 
-The PHP Assignment 2 workflows and persistence have therefore not been verified on Vercel. All functional results below refer to the local PHP/SQLite application.
+The PHP Assignment 2 workflows and persistence have therefore not been verified on Vercel. The original functional checks refer to local SQLite; a subsequent check against the actual TiDB database is recorded below.
 
-The TiDB connection, MySQL schema, shared session handler and Vercel routing have now been added. After these changes, 31 integration checks passed locally through `api/index.php` with the database session handler tested on an isolated SQLite fixture. Separate checks verified shared session reads, hashed session keys, expiry cleanup and protection against a stale request recreating a logged-out session. This does not verify the MySQL schema or TiDB connectivity; those require the privately configured hosted credentials and a deployed build.
+The TiDB connection, MySQL schema, shared session handler and Vercel routing have now been added. After these changes, 31 integration checks passed locally through `api/index.php` with the database session handler tested on an isolated SQLite fixture. Separate checks verified shared session reads, hashed session keys, expiry cleanup and protection against a stale request recreating a logged-out session.
+
+## Direct TiDB verification
+
+On 29 November 2026, the initially incorrect connection username was corrected using the exact text from TiDB. TLS verification remained enabled. The real database was then checked through a local PHP 8.5 server using PDO MySQL and the Vercel entry point:
+
+- The schema created all four tables, and the seed created eight fictional parcels and nine accounts. A second seed run kept the records.
+- Staff and all three assessment student accounts signed in. Each student received only their own parcels, with no staff notes or access to staff operations.
+- Missing input and invalid CSRF were rejected. Case-insensitive staff sign-in and duplicate tracking checks worked.
+- A temporary test parcel was created, read, edited and deleted; the eight seeded parcels were preserved. Its activity history remains as designed.
+- Parcel data and the staff session survived a PHP server restart. Student and staff logout ended access.
+- Private routes returned 404, and the sign-in response contained rendered HTML rather than PHP source.
+- Seed-error reporting identified authentication failures and their stage/codes without exposing synthetic test credentials.
+
+These checks verify the TiDB connection and PHP workflows, but do not replace a final check on the public Vercel deployment after its environment values are updated.
 
 ## Completed checks
 

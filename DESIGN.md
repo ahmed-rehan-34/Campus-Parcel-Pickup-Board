@@ -4,9 +4,11 @@
 
 The application replaces a paper parcel register with a searchable record of arrivals, notification status and collections. Its primary objective is to help mailroom staff process parcels and let students identify deliveries ready for pickup.
 
-The application keeps its semantic HTML, CSS and vanilla JavaScript interface and adds PHP 8.5, PDO and SQLite. Staff and student workspaces share a header and use session-based access.
+The application keeps its semantic HTML, CSS and vanilla JavaScript interface and adds PHP 8.5 and PDO. SQLite is used locally; the hosted configuration uses TiDB Cloud through the MySQL driver. Staff and student workspaces share a header and use session-based access.
 
 Assignment 2 refines the existing design rather than replacing it: section headings align, result counts sit beside headings, secondary actions use quieter styling and form hints are shorter. The sign-in form uses the same typography, colours and controls as the board. Current screenshots show this implementation.
+
+**Vercel demo:** [parcelpickupcampus.vercel.app](https://parcelpickupcampus.vercel.app/). The live home page currently serves the earlier static interface; see README and TESTING for the PHP deployment status. The design described here reflects the local Assignment 2 implementation.
 
 **Local application:** http://127.0.0.1:8000/login.php (see README setup).
 
@@ -18,6 +20,8 @@ Assignment 2 refines the existing design rather than replacing it: section headi
 | Student | Search by name or student ID, check parcel status and obtain a pickup code when collection is available |
 
 Sign-in opens the workspace for the authenticated role. Staff manage the shared register; students see only their own deliveries. The header shows the signed-in identity and a protected Sign out form.
+
+For assessment, staff sign in as `staff`; the first three student logins are `student1`, `student2` and `student3`. Their underlying parcel IDs remain `2024-001`, `2024-002` and `2024-003`. Demo passwords and setup steps are listed in the README.
 
 ## Interface layout
 
@@ -38,17 +42,17 @@ A centred layout presents the lookup form, status filtering and matching results
 | Role | Colour | Use |
 |------|--------|-----|
 | Primary | `#23432B` | Header, headings, body text and focus indicators |
-| Accent | `#FF7A14` | Primary actions and attention details |
+| Accent | `#FF7A14` | Brand text, panel rules, primary actions, notification labels and footer divider |
 | Background | `#F1EDE3` | Page, form controls and parcel surfaces |
-| Highlight | `#E2D4B8` | Pickup-code area, notices and notification labels |
+| Highlight | `#E2D4B8` | Inline confirmations, notices and overdue labels |
 
 Source Sans 3 provides the interface typography. DM Mono distinguishes parcel IDs, tracking numbers, timestamps and pickup codes. Body text is 16px, section headings 20px, form headings 18px and the application title 24px. Supporting text uses a darker green-grey (`#515A55`); orange buttons use black text for contrast.
 
-Fonts are bundled locally with system fallbacks. Solid orange is reserved for form submissions and confirmation actions. Workflow actions use outlined buttons; editing, deletion, cancellation and clearing filters use a quieter underlined treatment. Delete sits at the edge of the action row. Input boundaries use the darker supporting tone; subtle rules and lightly tinted surfaces separate sections without adding shadows.
+Fonts are bundled locally with system fallbacks. Orange appears in the shared brand, form panel rules and footer divider, as well as solid submission buttons and notification labels. Notify and Verify pickup buttons use orange outlines and a light orange tint; the student collection slip uses the same tint. Editing, deletion, cancellation and clearing filters use a quieter underlined treatment. Delete sits at the edge of the action row. Text remains dark on light surfaces for contrast; thin rules separate sections without adding shadows.
 
 Spacing follows a 4, 8, 12, 16, 24 and 32px scale. Controls have a minimum height of 44px and a 4px corner radius. Flat fills, thin borders and consistent alignment establish hierarchy without gradients, shadows or decorative animation.
 
-Status labels always include text: Arrived uses an outline, Notified uses sand, Collected uses deep green with cream text, Unclaimed uses sand with an orange outline, and Returned uses a neutral surface with muted text. Labels use a 2px radius.
+Status labels always include text: Arrived uses an outline, Notified uses orange with black text, Collected uses deep green with cream text, Unclaimed uses sand with an orange outline, and Returned uses a neutral surface with muted text. Labels use a 2px radius.
 
 Parcel details are grouped into labelled columns: three on wide desktops, two in the standard layout and one on screens up to 380px. Notes can span columns. Student pickup details form a compact collection slip with a dashed divider between the code and instructions; these stack on mobile. Activity entries align their timestamp, parcel ID and description in columns, with descriptions wrapping onto a separate row on mobile.
 
@@ -96,7 +100,7 @@ The heading order and keyboard sequence follow the visual reading order. A skip 
 
 ## Data and client-server boundary
 
-Users, parcels and activity persist in SQLite outside the public document root. PHP enforces ownership, CSRF protection, field validation and all status transitions. User-supplied values use prepared statements. A mutation and its activity event share a transaction.
+Users, parcels and activity persist in SQLite outside the public document root locally, or in the configured hosted MySQL-compatible database. Hosted PHP sessions share a database table; local sessions use PHP's file storage. The Vercel entry point exposes only the existing public pages and assets. PHP enforces ownership, CSRF protection, field validation and all status transitions. User-supplied values use prepared statements. A mutation and its activity event share a transaction.
 
 Student responses omit internal notes. Staff responses omit pickup codes. Only the owning student receives a code when collection is available; staff submit the presented code for server verification. Collected and Returned remain final states.
 

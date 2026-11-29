@@ -1,0 +1,10 @@
+{
+  "require": {
+    "php": "^8.5"
+  },
+  "scripts": {
+    "vercel": [
+      "@php database/seed.php"
+    ]
+  }
+}

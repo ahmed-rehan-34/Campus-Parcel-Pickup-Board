@@ -1,2 +1,5 @@
 *.pdf
 AGENTS.md
+.env
+.env.*
+.vercel/

@@ -71,7 +71,7 @@ function parcel_values(array $data, PDO $db, int $except = 0): array
     if (!preg_match('/^[A-Za-z0-9-]{3,40}$/D', $values['tracking'])) {
         $errors['tracking'] = 'Use 3-40 letters, digits or hyphens.';
     } else {
-        $duplicate = $db->prepare('SELECT id FROM parcels WHERE tracking = ? COLLATE NOCASE AND id != ?');
+        $duplicate = $db->prepare('SELECT id FROM parcels WHERE tracking = ? AND id != ?');
         $duplicate->execute([$values['tracking'], $except]);
         if ($duplicate->fetch()) {
             $errors['tracking'] = 'This tracking number is already logged.';

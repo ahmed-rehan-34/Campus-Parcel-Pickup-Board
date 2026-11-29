@@ -29,6 +29,8 @@ The API review passed 31 integration checks before the automated test scripts we
 | Delete cancellation and confirmation | Cancel preserves the parcel; confirmation removes it and retains history |
 | Seven-day overdue and return | Unclaimed is recorded once; return persists as a final state |
 | Restarting PHP and rerunning ordinary seed | Saved records and passwords remain intact |
+| Updated demo logins | Staff and all three student usernames sign in successfully; wrong passwords are rejected |
+| Updating existing accounts | Passwords remain hashed; `--update-accounts` preserves parcels, activity and user IDs, including on repeated runs |
 | User text and private files | HTML-like text displays literally; database and credentials are inaccessible through the public server |
 | Repeated password/code failures | A one-minute retry pause applies |
 | Invalid JSON, request methods and oversized input | Appropriate errors returned; saved data stays intact |
@@ -49,7 +51,7 @@ The API review passed 31 integration checks before the automated test scripts we
 
 ## Manual walkthrough
 
-1. Follow the README setup and open the generated local account file.
+1. Follow the README setup. Staff use `staff` / `staff123`; `student1`, `student2` and `student3` use `student@123`.
 2. Sign in as staff. Submit a missing required field, then create a parcel for `2024-099` with a unique tracking number.
 3. Edit its courier or note, reload and verify the stored change. Try reusing its tracking number on another arrival.
 4. Create another arrival; cancel Delete once, then confirm it. Check Recent activity.
@@ -59,4 +61,4 @@ The API review passed 31 integration checks before the automated test scripts we
 8. Resize the window, navigate by keyboard and briefly disconnect the browser network to try Refresh recovery.
 9. Sign out and visit `api/parcels.php`; expect a 401 response. Restart PHP and confirm the records remain after signing in again.
 
-Do not use `--reset` unless you intend to discard demo changes. Keep generated passwords and database files out of Git.
+Do not use `--reset` unless you intend to discard demo changes. Use `--update-accounts` to apply the demo logins to an existing database while retaining parcels and activity. Keep database files and the local account-details file out of Git.

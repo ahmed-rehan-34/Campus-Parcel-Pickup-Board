@@ -28,11 +28,22 @@ php -d extension=pdo_sqlite -S 127.0.0.1:8000 -t public public/router.php
 
 Open **http://127.0.0.1:8000/login.php**. Leave the server terminal running.
 
-The seed script creates eight fictional parcels and nine accounts. Random passwords are saved locally in `storage/demo-accounts.txt`, which is excluded from Git. Open that file to sign in:
+The seed script creates eight fictional parcels and nine accounts. Use these demonstration logins for assessment:
 
-- Staff username: `staff`.
-- Student usernames: `2024-001`, `2024-002`, `2024-003`, `2024-004`, `2024-005`, `2024-006`, `2024-008`, `2024-099`.
-- The locally generated student password is shared only by these fictional demo accounts.
+| Role / recipient | Username | Password | Parcel student ID |
+|------------------|----------|----------|-------------------|
+| Mailroom staff | `staff` | `staff123` | — |
+| Ayesha Khan | `student1` | `student@123` | `2024-001` |
+| Hamza Ali | `student2` | `student@123` | `2024-002` |
+| Sara Ahmed | `student3` | `student@123` | `2024-003` |
+
+These are public demo credentials for fictional records. Passwords are still stored as hashes in the database. Login usernames are separate from the student IDs used when logging and searching parcels. Other seeded recipients keep their student ID as their username (`2024-004`, `2024-005`, `2024-006`, `2024-008`, `2024-099`) and use `student@123`. A local copy of the account details is saved in ignored `storage/demo-accounts.txt`.
+
+If you already have a database from the earlier version, apply the new logins without discarding parcels or activity:
+
+```powershell
+php -d extension=pdo_sqlite database/seed.php --update-accounts
+```
 
 If PDO SQLite is already enabled, omit `-d extension=pdo_sqlite`. On Windows, the supplied PHP distribution needs `php_pdo_sqlite.dll` and `libsqlite3.dll`; the PHP extension directory must be configured correctly.
 
@@ -42,7 +53,7 @@ Running the seed script again keeps the existing database. To intentionally disc
 php -d extension=pdo_sqlite database/seed.php --reset
 ```
 
-Resetting also generates new demo passwords. All parcel changes normally survive refreshes and server restarts.
+Resetting restores the same demonstration logins. All parcel changes normally survive refreshes and server restarts.
 
 ## What to try
 
@@ -71,7 +82,7 @@ Every query containing request data uses PDO prepared statements. PHP validates 
 
 Passwords are hashed. Sessions use HttpOnly/SameSite cookies and expire after 30 minutes of inactivity; HTTPS enables Secure cookies. Login, logout and parcel mutations use CSRF protection. Five incorrect login or pickup-code attempts cause a one-minute pause. Student JSON omits staff notes; staff JSON omits pickup codes. User text is escaped in PHP HTML and displayed with text nodes in JavaScript.
 
-The only browser storage value is the selected status filter, a non-sensitive preference. Credentials, parcel records and pickup codes are not stored there. The database and generated passwords stay in ignored `storage/`, outside the public document root.
+The only browser storage value is the selected status filter, a non-sensitive preference. Credentials, parcel records and pickup codes are not stored there. The database and local account-details file stay in ignored `storage/`, outside the public document root.
 
 ## JSON endpoints
 

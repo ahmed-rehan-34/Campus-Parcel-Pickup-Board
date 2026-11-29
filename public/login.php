@@ -51,7 +51,7 @@ try {
       <?php if ($ready): ?>
       <form method="post" action="login.php">
         <input type="hidden" name="csrf" value="<?= escape($_SESSION['csrf']) ?>">
-        <p class="field"><label for="username">Username or student ID</label><input id="username" name="username" value="<?= escape($username) ?>" maxlength="80" autocomplete="username" required></p>
+        <p class="field"><label for="username">Username</label><input id="username" name="username" value="<?= escape($username) ?>" maxlength="80" autocomplete="username" required></p>
         <p class="field"><label for="password">Password</label><input type="password" id="password" name="password" maxlength="200" autocomplete="current-password" required></p>
         <button class="button primary" type="submit">Sign in</button>
       </form>

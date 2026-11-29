@@ -21,6 +21,8 @@ Assignment 2 refines the existing design rather than replacing it: section headi
 
 Sign-in opens the workspace for the authenticated role. Staff manage the shared register; students see only their own deliveries. The header shows the signed-in identity and a protected Sign out form.
 
+For assessment, staff sign in as `staff`; the first three student logins are `student1`, `student2` and `student3`. Their underlying parcel IDs remain `2024-001`, `2024-002` and `2024-003`. Demo passwords and setup steps are listed in the README.
+
 ## Interface layout
 
 Staff view and Parcel register begin at the same vertical position on desktop. The staff heading and description sit in the left column above the arrival form. On tablet and mobile, the columns stack in reading order. Current screenshots are included in the README.

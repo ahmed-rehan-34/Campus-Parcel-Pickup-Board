@@ -5,5 +5,5 @@ AGENTS.md
 !.env.example
 .vercel/
 node_modules/
-public/assets/
-public/index.html
+public/
+storage/

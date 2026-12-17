@@ -1,10 +1,11 @@
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { auth } from './auth.js';
-import { HttpError, sendError } from './http.js';
-import { parcels, staff } from './parcels.js';
+import { auth } from './server/auth.js';
+import { getDatabase } from './server/database.js';
+import { HttpError, sendError } from './server/http.js';
+import { parcels, staff } from './server/parcels.js';
 
-const publicDirectory = fileURLToPath(new URL('../public/', import.meta.url));
+const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
 
 export function createApp(getDb) {
   const app = express();
@@ -42,3 +43,5 @@ export function createApp(getDb) {
   app.use(sendError);
   return app;
 }
+
+export default createApp(getDatabase);

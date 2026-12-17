@@ -1,6 +1,8 @@
 .git
 .env*
 *.pdf
+*.docx
 AGENTS.md
 storage
 screenshots
+test

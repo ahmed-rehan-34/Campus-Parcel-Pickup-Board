@@ -26,8 +26,8 @@ const samples = [
 
 export async function seedDemo(db, staffPassword, studentPassword) {
   for (const password of [staffPassword, studentPassword]) {
-    if (!password || password.length < 10 || Buffer.byteLength(password) > 256) {
-      throw new Error('Set both demo passwords in .env. Use at least 10 characters and at most 256 bytes.');
+    if (!password || password.length < 8 || Buffer.byteLength(password) > 256) {
+      throw new Error('Set both demo passwords in .env. Use at least 8 characters and at most 256 bytes.');
     }
   }
   await prepareDatabase(db);

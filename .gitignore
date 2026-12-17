@@ -2,4 +2,8 @@
 AGENTS.md
 .env
 .env.*
+!.env.example
 .vercel/
+node_modules/
+public/assets/
+public/index.html
